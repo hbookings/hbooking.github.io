@@ -3868,7 +3868,7 @@ function obtenerTotalPaxFinal() {
 // Formato de diferencias: +2, −2 o 0.
 function formatearDiferencia(valor) {
     if (valor > 0) return "+" + valor;
-    if (valor < 0) return "−" + Math.abs(valor);
+    if (valor < 0) return "-" + Math.abs(valor);
     return "";
 }
 
@@ -4626,6 +4626,40 @@ const hoy =
 </tr>
 
 
+${(() => {
+    const differenceStandard = obtenerDiferenciaPaxHabitacionesStandard();
+
+    if (differenceStandard === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                GUEST DIFFERENCE IN STANDARD ROOMS
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${differenceStandard > 0 ? "+" : ""}${differenceStandard}
+            </td>
+        </tr>
+    `;
+})()}
+
+
+${(() => {
+    const differenceSpecial = obtenerDiferenciaPaxHabitacionesEspeciales();
+
+    if (differenceSpecial === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                GUEST DIFFERENCE IN SPECIAL ROOMS
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${differenceSpecial > 0 ? "+" : ""}${differenceSpecial}
+            </td>
+        </tr>
+    `;
+})()}
 
 
 
@@ -4754,6 +4788,12 @@ const avisoTotales = hayDescuadreAdmin ? `
          const templateParams = {
 
              aviso_totales: avisoTotales,
+
+diferencia_pax_standard:
+    formatearDiferencia(diferenciaPaxStandard),
+
+diferencia_pax_especiales:
+    formatearDiferencia(diferenciaPaxEspeciales),
 
              asunto_usuario: asunto_usuario,
 
