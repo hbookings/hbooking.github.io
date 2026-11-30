@@ -1764,7 +1764,7 @@
 
 
          <!-- =========================
-              DATOS DE CONTACTO
+              COORDONNÉES
          ========================== -->
 
          <section class="form-section">
@@ -1934,7 +1934,7 @@
 
 
          <!-- =========================
-              DESTINO Y ALOJAMIENTO
+              DESTINATION ET HÉBERGEMENT
          ========================== -->
 
          <section class="form-section">
@@ -1986,7 +1986,7 @@
     </option>
 
     <option value="Appartements">
-        Appartements
+        Apartamentos
     </option>
 
     <option value="Resort">
@@ -2110,7 +2110,7 @@
 
              <div class="persons-section">
 
-                 <!-- CHAMBRES STANDARD -->
+                 <!-- ROOMS STANDARD -->
 
                  <div class="persons-section-column">
 
@@ -2176,7 +2176,7 @@
                  </div>
 
 
-                 <!-- CHAMBRES SPÉCIALES -->
+                 <!-- ROOMS ESPECIALES -->
 
                  <div class="persons-section-column">
 
@@ -2298,7 +2298,7 @@
 
     <div class="rooms-section">
 
-        <!-- CHAMBRES STANDARD -->
+        <!-- ROOMS STANDARD -->
 
         <div class="rooms-section-column">
 
@@ -2395,7 +2395,7 @@
         </div>
 
 
-        <!-- CHAMBRES SPÉCIALES -->
+        <!-- ROOMS ESPECIALES -->
 
         <div class="rooms-section-column">
 
@@ -2436,7 +2436,7 @@
                             </div>
                         </div>
                         <div class="special-room-total">
-                            <span class="special-room-total-label">PAX</span>
+                            <span class="special-room-total-label">PERS.</span>
                             <span id="totalPaxFamiliarHabitacion"></span>
                         </div>
                     </div>
@@ -2612,7 +2612,7 @@
         </div>
 
         <div class="total-box">
-            <span class="total-box-label">FAMILIALES</span>
+            <span class="total-box-label">FAMILIARES</span>
             <span class="total-box-value" id="totalFamilyHabitaciones"></span>
         </div>
 
@@ -2622,12 +2622,12 @@
         </div>
 
         <div class="total-box">
-            <span class="total-box-label">SUPÉRIEURES</span>
+            <span class="total-box-label">SUPÉRIEURE</span>
             <span class="total-box-value" id="totalSuperiorHabitaciones"></span>
         </div>
 
         <div class="total-box">
-            <span class="total-box-label">SUITES</span>
+            <span class="total-box-label">SUITE</span>
             <span class="total-box-value" id="totalSuiteHabitaciones"></span>
         </div>
 
@@ -2698,7 +2698,7 @@
                     <th rowspan="2" class="summary-standard-edge">PERS.</th>
                     <th rowspan="2">TYPE</th>
                     <th rowspan="2">CHAMBRES</th>
-                    <th colspan="4">PAX</th>
+                    <th colspan="4">PERS.</th>
                     <th rowspan="2" class="summary-special-bold">TOTAL DES PERSONNES</th>
                 </tr>
                 <tr>
@@ -2857,7 +2857,7 @@
 
 
 <!-- =========================
-              OBSERVACIONES
+              REMARQUES
          ========================== -->
 
          <section class="form-section">
@@ -2894,7 +2894,7 @@
 <div style="margin:0 0 24px;color:#666666;font-size:12px;line-height:1.5;text-align:justify;">
 
     <p style="margin:0 0 12px;text-align:justify;">
-        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings est un service en ligne qui propose des hébergements pour les groupes dans des hôtels, appartements, complexes hôteliers, etc.
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings est un service en ligne qui propose des hébergements pour les groupes dans des hôtels, des appartements, des complexes hôteliers, etc.
     </p>
 
     <p style="margin:0 0 12px;text-align:justify;">
@@ -2958,8 +2958,8 @@
  <footer>
 
         <div class="footer-legal">
-            <a href="aviso.fr.html">Mentions légales</a>
-            <a href="privacidad.fr.html">Politique de confidentialité</a>
+            <a href="aviso.fr.html">Aviso Legal</a>
+            <a href="privacidad.fr.html">Política de privacidad</a>
         </div>
 
         <div class="footer-links">
@@ -3074,7 +3074,7 @@
 
 
      /* =========================
-        PAX CHAMBRES SPÉCIALES
+        PAX ROOMS ESPECIALES
      ========================== */
 
      crearOpciones("familiarAdults", 25);
@@ -3157,7 +3157,7 @@
 
 
      /* =========================
-        CALCULAR PAX DE CHAMBRES SPÉCIALES
+        CALCULAR PAX DE ROOMS ESPECIALES
      ========================== */
 
      function calcularPaxHabitacionEspecial(tipo) {
@@ -3628,9 +3628,9 @@ actualizarSummary();
          const especialTotal =
              especialAD + especialNI + especialBB + especialBC;
 
-         // Los totales de AD, NI, BB y BB+C de las CHAMBRES SPÉCIALES
+         // Los totales de AD, NI, BB y BB+C de las ROOMS ESPECIALES
          // deben coincidir por separado con los totales introducidos en
-         // "NOMBRE DE PERSONNES EN CHAMBRES SPÉCIALES".
+         // "N.º DE PAX EN HABITACIONES ESPECIALES".
          const especialADIntroducidos =
              obtenerValor("familiarAdults") +
              obtenerValor("juniorAdults") +
@@ -3863,7 +3863,7 @@ function obtenerTotalPaxFinal() {
 // Formato de diferencias: +2, −2 o 0.
 function formatearDiferencia(valor) {
     if (valor > 0) return "+" + valor;
-    if (valor < 0) return "−" + Math.abs(valor);
+    if (valor < 0) return "-" + Math.abs(valor);
     return "";
 }
 
@@ -4002,10 +4002,12 @@ function actualizarTotalesFinales() {
         FECHA MÍNIMA
      ========================== */
 
-     const hoy =
-         new Date()
-             .toISOString()
-             .split("T")[0];
+     const ahora = new Date();
+
+const hoy =
+    ahora.getFullYear() + "-" +
+    String(ahora.getMonth() + 1).padStart(2, "0") + "-" +
+    String(ahora.getDate()).padStart(2, "0");
 
      document
          .getElementById("entrada")
@@ -4090,7 +4092,7 @@ function actualizarTotalesFinales() {
 
          btnEnviar.disabled = true;
          btnEnviar.textContent =
-             "Envoi en cours…";
+             "Enviando...";
 
 
          const entrada =
@@ -4293,7 +4295,7 @@ function actualizarTotalesFinales() {
 
 
          /* =========================
-            DATOS REALES DE CHAMBRES SPÉCIALES PARA LA COPIA DEL USUARIO
+            DATOS REALES DE ROOMS ESPECIALES PARA LA COPIA DEL USUARIO
             (son los campos que aparecen en la tabla N.º DE HABITACIONES ESPECIALES)
          ========================== */
 
@@ -4335,18 +4337,18 @@ function actualizarTotalesFinales() {
                  </div>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">COORDONNÉES</h3>
-                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;table-layout:fixed;width:100%;">
+                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
                      <tr><td width="50%"><strong>Nom complet :</strong> ${escapeHTML(nombre)}</td><td width="50%"><strong>Entreprise / Agence de voyages :</strong> ${escapeHTML(empresa || "Aucune")}</td></tr>
                      <tr><td><strong>E-mail :</strong> ${escapeHTML(email)}</td><td><strong>Téléphone :</strong> ${escapeHTML(telefono)}</td></tr>
                  </table>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">GROUPE</h3>
-                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;table-layout:fixed;width:100%;">
+                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
                      <tr><td width="50%"><strong>Nom du groupe :</strong> ${escapeHTML(nombreGrupoLimpio)}</td><td width="50%"><strong>Type de groupe :</strong> ${escapeHTML(tipoGrupo || "Aucune")}</td></tr>
                  </table>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">DESTINATION ET HÉBERGEMENT</h3>
-                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;table-layout:fixed;width:100%;">
+                 <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
                      <tr><td width="50%"><strong>Destination :</strong> ${escapeHTML(destino)}</td><td width="50%"><strong>Hébergement :</strong> ${escapeHTML(alojamiento)}</td></tr>
                      <tr><td><strong>Arrivée :</strong> ${escapeHTML(formatearFecha(entrada))}</td><td><strong>Départ :</strong> ${escapeHTML(formatearFecha(salida))}</td></tr>
                      <tr><td><strong>Jours :</strong> ${calcularDias(entrada, salida)}</td><td><strong>Formule :</strong> ${escapeHTML(regimen)}</td></tr>
@@ -4427,7 +4429,7 @@ function actualizarTotalesFinales() {
 
     <tr>
         <td style="border:1px solid #bbb;border-right:4px solid #000;">
-            <strong>TOTAL DES PERSONNES :</strong> ${
+            <strong>TOTAL DES PERSONNES:</strong> ${
                 obtenerValor("adultos") +
                 obtenerValor("ninos") +
                 obtenerValor("bebes") +
@@ -4435,7 +4437,7 @@ function actualizarTotalesFinales() {
             }
         </td>
         <td style="border:1px solid #bbb;">
-            <strong>TOTAL DES PERSONNES :</strong> ${
+            <strong>TOTAL DES PERSONNES:</strong> ${
                 obtenerValor("familiarAdults") +
                 obtenerValor("familiarNinos") +
                 obtenerValor("familiarBebes") +
@@ -4457,7 +4459,7 @@ function actualizarTotalesFinales() {
     </tr>
 </table>
 
-                 <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NÚMERO DE HABITACIONES</h3>
+                 <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NOMBRE DE CHAMBRES</h3>
                  <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;table-layout:fixed;font-size:12px;">
                      <colgroup>
                          <col style="width:24%;">
@@ -4477,15 +4479,15 @@ function actualizarTotalesFinales() {
                      </tr>
                      <tr>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:left;">TYPE</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:7%;font-weight:700;">CHAMBRES</th>
-                         <th style="border:1px solid #bbb;border-right:4px solid #000;background:#f5f5f5;text-align:center;width:7%;font-weight:700;">PAX</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:7%;font-weight:700;">Nº CHAMBRES</th>
+                         <th style="border:1px solid #bbb;border-right:4px solid #000;background:#f5f5f5;text-align:center;width:7%;font-weight:700;">PERS.</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:left;">TYPE</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">CHAMBRES</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">Nº CHAMBRES</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">AD</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">ENF</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BÉB</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BÉB+LB</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1665%;">TOTAL DES PERSONNES</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1665%;">PERS.</th>
                      </tr>
                      <tr>
                          <td style="border:1px solid #bbb;"><strong>Individuelles</strong></td>
@@ -4500,7 +4502,7 @@ function actualizarTotalesFinales() {
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioFamiliarNinos + usuarioFamiliarBebes + usuarioFamiliarCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Doble (Cama doble)</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Doble (Lit double)</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${doblesDouble}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(doblesDouble,10)||0)*2}</td>
                          <td style="border:1px solid #bbb;"><strong>Junior</strong></td>
@@ -4512,7 +4514,7 @@ function actualizarTotalesFinales() {
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioJuniorAdults + usuarioJuniorNinos + usuarioJuniorBebes + usuarioJuniorCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Doble (Camas individuales)</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Doble (Lits jumeaux)</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${doblesTwin}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(doblesTwin,10)||0)*2}</td>
                          <td style="border:1px solid #bbb;"><strong>Supérieure</strong></td>
@@ -4548,7 +4550,7 @@ function actualizarTotalesFinales() {
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioFamiliarNinos + usuarioFamiliarBebes + usuarioFamiliarCunas + usuarioJuniorAdults + usuarioJuniorNinos + usuarioJuniorBebes + usuarioJuniorCunas + usuarioSuperiorAdults + usuarioSuperiorNinos + usuarioSuperiorBebes + usuarioSuperiorCunas + usuarioSuiteAdults + usuarioSuiteNinos + usuarioSuiteBebes + usuarioSuiteCunas}</td>
                      </tr>
 <tr>
-    <td colspan="2" style="border:1px solid #bbb;text-align:right;"><strong>Bebés</strong></td>
+    <td colspan="2" style="border:1px solid #bbb;text-align:right;"><strong>Bébés</strong></td>
     <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${obtenerValor("bebes")}</td>
     <td colspan="7" style="border:1px solid #bbb;"></td>
 </tr>
@@ -4573,38 +4575,71 @@ function actualizarTotalesFinales() {
                  <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:8px auto 0;table-layout:fixed;">
                      <tr>
                          <td width="48%" style="vertical-align:top;padding-right:6px;">
-                             <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;table-layout:fixed;width:100%;">
-                                 <colgroup><col style="width:75%;"><col style="width:25%;"></colgroup>
+                             <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;">
                                  <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RÉCAPITULATIF DES PERSONNES</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTAL</th></tr>
                                  <tr>
     <td style="border:1px solid #bbb;text-align:left;">Adultes</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.adultos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("adultos")}
+        ${totales.adultos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Enfants (de 3 à 12 ans)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.ninos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("ninos")}
+        ${totales.ninos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Bébés (de 0 à 3 ans)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.bebes + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("bebes")}
+        ${totales.bebes}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Bébés + Lit bébé</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.cunas + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("cunas")}
+        ${totales.cunas}
     </td>
 </tr>
 
 
+${(() => {
+    const diferenciaStandard = obtenerDiferenciaPaxHabitacionesStandard();
+
+    if (diferenciaStandard === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                ÉCART DE PERSONNES – CHAMBRES STANDARD
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaStandard > 0 ? "+" : ""}${diferenciaStandard}
+            </td>
+        </tr>
+    `;
+})()}
+
+
+${(() => {
+    const diferenciaEspecial = obtenerDiferenciaPaxHabitacionesEspeciales();
+
+    if (diferenciaEspecial === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                ÉCART DE PERSONNES – CHAMBRES SPÉCIALES
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaEspecial > 0 ? "+" : ""}${diferenciaEspecial}
+            </td>
+        </tr>
+    `;
+})()}
 
 
 
@@ -4618,8 +4653,7 @@ function actualizarTotalesFinales() {
                              </table>
                          </td>
                          <td width="52%" style="vertical-align:top;padding-left:6px;">
-                             <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;table-layout:fixed;width:100%;">
-                                 <colgroup><col style="width:75%;"><col style="width:25%;"></colgroup>
+                             <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;">
                                  <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RÉCAPITULATIF DES CHAMBRES</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTAL</th></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">IND</td><td style="border:1px solid #bbb;text-align:center;">${individuales}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">DBL (lit double)</td><td style="border:1px solid #bbb;text-align:center;">${doblesDouble}</td></tr>
@@ -4640,8 +4674,7 @@ function actualizarTotalesFinales() {
 
 
                  <div style="text-align:center;margin:16px 0;">
-                     <table width="320" cellspacing="0" cellpadding="8" style="border-collapse:collapse;margin:0 auto;border:2px solid #333;width:320px;table-layout:fixed;">
-                         <colgroup><col style="width:70%;"><col style="width:30%;"></colgroup>
+                     <table cellspacing="0" cellpadding="8" style="border-collapse:collapse;margin:0 auto;border:2px solid #333;min-width:260px;">
                          <tr><td style="border-bottom:1px solid #999;font-weight:700;">TOTAL DES PERSONNES</td><td style="border-bottom:1px solid #999;font-weight:700;">${obtenerTotalPaxFinal()}</td></tr>
                          <tr><td style="font-weight:700;">TOTAL DES CHAMBRES</td><td style="font-weight:700;">${totales.totalHabitaciones}</td></tr>
                      </table>
@@ -4713,16 +4746,16 @@ const hayDescuadreAdmin =
 
 const avisoTotales = hayDescuadreAdmin ? `
     <div style="margin:18px 0 10px;padding:12px;border:1px solid #b94a48;border-radius:5px;background:#ffffff;color:#8a1f1f;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;">
-        LOS DATOS INTRODUCIDOS EN LOS APARTADOS «NÚMERO DE HUÉSPEDES» Y «NÚMERO DE HABITACIONES» NO COINCIDEN.<br>
-        POR FAVOR, REVÍSELOS.
+        LES DONNÉES SAISIES DANS LES RUBRIQUES « NOMBRE DE PERSONNES » ET « NOMBRE DE CHAMBRES » NE CORRESPONDENT PAS.<br>
+        VEUILLEZ LES VÉRIFIER.
     
 <div style="margin-top:12px;padding:10px;border:1px solid #ccc;border-radius:5px;color:#333;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;">
     <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
-        <span style="font-weight:600;color:#333;">DIFERENCIA PAX HABITACIONES ESTÁNDAR</span>
+        <span style="font-weight:600;color:#333;">ÉCART DE PERSONNES – CHAMBRES STANDARD</span>
         <span style="font-weight:600;color:#333;">${formatearDiferencia(diferenciaPaxStandard)}</span>
     </div>
     <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
-        <span style="font-weight:600;color:#333;">DIFERENCIA PAX HABITACIONES ESPECIALES</span>
+        <span style="font-weight:600;color:#333;">ÉCART DE PERSONNES – CHAMBRES SPÉCIALES</span>
         <span style="font-weight:600;color:#333;">${formatearDiferencia(diferenciaPaxEspeciales)}</span>
     </div>
 </div>
@@ -4739,6 +4772,9 @@ const avisoTotales = hayDescuadreAdmin ? `
              asunto_usuario: asunto_usuario,
 
              mensaje_usuario: mensaje_usuario_sin_ceros,
+
+             diferencia_pax_standard: formatearDiferencia(diferenciaPaxStandard),
+             diferencia_pax_especiales: formatearDiferencia(diferenciaPaxEspeciales),
 
              nombre: nombre,
              empresa: empresa || "Non renseigné",
@@ -4955,49 +4991,10 @@ const avisoTotales = hayDescuadreAdmin ? `
              cuadruples_pax:
                  (parseInt(cuadruples, 10) || 0) * 4,
 
-             resumen_pax_ad:
-    totales.adultos +
-    obtenerValor("familiarHabitacionAdults") +
-    obtenerValor("juniorHabitacionAdults") +
-    obtenerValor("superiorHabitacionAdults") +
-    obtenerValor("suiteHabitacionAdults") -
-    obtenerValor("familiarAdults") -
-    obtenerValor("juniorAdults") -
-    obtenerValor("superiorAdults") -
-    obtenerValor("suiteAdults"),
-
-resumen_pax_ni:
-    totales.ninos +
-    obtenerValor("familiarHabitacionNinos") +
-    obtenerValor("juniorHabitacionNinos") +
-    obtenerValor("superiorHabitacionNinos") +
-    obtenerValor("suiteHabitacionNinos") -
-    obtenerValor("familiarNinos") -
-    obtenerValor("juniorNinos") -
-    obtenerValor("superiorNinos") -
-    obtenerValor("suiteNinos"),
-
-resumen_pax_bb:
-    totales.bebes +
-    obtenerValor("familiarHabitacionBebes") +
-    obtenerValor("juniorHabitacionBebes") +
-    obtenerValor("superiorHabitacionBebes") +
-    obtenerValor("suiteHabitacionBebes") -
-    obtenerValor("familiarBebes") -
-    obtenerValor("juniorBebes") -
-    obtenerValor("superiorBebes") -
-    obtenerValor("suiteBebes"),
-
-resumen_pax_bc:
-    totales.cunas +
-    obtenerValor("familiarHabitacionCunas") +
-    obtenerValor("juniorHabitacionCunas") +
-    obtenerValor("superiorHabitacionCunas") +
-    obtenerValor("suiteHabitacionCunas") -
-    obtenerValor("familiarCunas") -
-    obtenerValor("juniorCunas") -
-    obtenerValor("superiorCunas") -
-    obtenerValor("suiteCunas"),
+             resumen_pax_ad: totales.adultos,
+             resumen_pax_ni: totales.ninos,
+             resumen_pax_bb: totales.bebes,
+             resumen_pax_bc: totales.cunas,
 
 resumen_pax_total:
     totalPaxFinal,
@@ -5307,7 +5304,7 @@ resumen_pax_total:
 </div>
 
 
-     <button type="button" class="go-top" id="goTop" aria-label="Retour en haut" title="Retour en haut">⬆</button>
+     <button type="button" class="go-top" id="goTop" aria-label="Volver arriba" title="Volver arriba">⬆</button>
     <script>
         const goTopButton = document.getElementById("goTop");
         window.addEventListener("scroll", function () {
