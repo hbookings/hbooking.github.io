@@ -3863,7 +3863,7 @@ function obtenerTotalPaxFinal() {
 // Formato de diferencias: +2, −2 o 0.
 function formatearDiferencia(valor) {
     if (valor > 0) return "+" + valor;
-    if (valor < 0) return "−" + Math.abs(valor);
+    if (valor < 0) return "-" + Math.abs(valor);
     return "";
 }
 
@@ -4002,10 +4002,12 @@ function actualizarTotalesFinales() {
         FECHA MÍNIMA
      ========================== */
 
-     const hoy =
-         new Date()
-             .toISOString()
-             .split("T")[0];
+     const ahora = new Date();
+
+const hoy =
+    ahora.getFullYear() + "-" +
+    String(ahora.getMonth() + 1).padStart(2, "0") + "-" +
+    String(ahora.getDate()).padStart(2, "0");
 
      document
          .getElementById("entrada")
@@ -4578,32 +4580,66 @@ function actualizarTotalesFinales() {
                                  <tr>
     <td style="border:1px solid #bbb;text-align:left;">Adultos</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.adultos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("adultos")}
+        ${totales.adultos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Niños (de 3 a 12 años)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.ninos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("ninos")}
+        ${totales.ninos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Bebés (de 0 a 3 años)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.bebes + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("bebes")}
+        ${totales.bebes}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Bebés + Cuna</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.cunas + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("cunas")}
+        ${totales.cunas}
     </td>
 </tr>
 
 
+${(() => {
+    const diferenciaStandard = obtenerDiferenciaPaxHabitacionesStandard();
+
+    if (diferenciaStandard === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                DIFERENCIA PAX HABITACIONES ESTÁNDAR
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaStandard > 0 ? "+" : ""}${diferenciaStandard}
+            </td>
+        </tr>
+    `;
+})()}
+
+
+${(() => {
+    const diferenciaEspecial = obtenerDiferenciaPaxHabitacionesEspeciales();
+
+    if (diferenciaEspecial === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                DIFERENCIA PAX HABITACIONES ESPECIALES
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaEspecial > 0 ? "+" : ""}${diferenciaEspecial}
+            </td>
+        </tr>
+    `;
+})()}
 
 
 
@@ -4736,6 +4772,9 @@ const avisoTotales = hayDescuadreAdmin ? `
              asunto_usuario: asunto_usuario,
 
              mensaje_usuario: mensaje_usuario_sin_ceros,
+
+             diferencia_pax_standard: formatearDiferencia(diferenciaPaxStandard),
+             diferencia_pax_especiales: formatearDiferencia(diferenciaPaxEspeciales),
 
              nombre: nombre,
              empresa: empresa || "No indicado",
@@ -4952,49 +4991,10 @@ const avisoTotales = hayDescuadreAdmin ? `
              cuadruples_pax:
                  (parseInt(cuadruples, 10) || 0) * 4,
 
-             resumen_pax_ad:
-    totales.adultos +
-    obtenerValor("familiarHabitacionAdults") +
-    obtenerValor("juniorHabitacionAdults") +
-    obtenerValor("superiorHabitacionAdults") +
-    obtenerValor("suiteHabitacionAdults") -
-    obtenerValor("familiarAdults") -
-    obtenerValor("juniorAdults") -
-    obtenerValor("superiorAdults") -
-    obtenerValor("suiteAdults"),
-
-resumen_pax_ni:
-    totales.ninos +
-    obtenerValor("familiarHabitacionNinos") +
-    obtenerValor("juniorHabitacionNinos") +
-    obtenerValor("superiorHabitacionNinos") +
-    obtenerValor("suiteHabitacionNinos") -
-    obtenerValor("familiarNinos") -
-    obtenerValor("juniorNinos") -
-    obtenerValor("superiorNinos") -
-    obtenerValor("suiteNinos"),
-
-resumen_pax_bb:
-    totales.bebes +
-    obtenerValor("familiarHabitacionBebes") +
-    obtenerValor("juniorHabitacionBebes") +
-    obtenerValor("superiorHabitacionBebes") +
-    obtenerValor("suiteHabitacionBebes") -
-    obtenerValor("familiarBebes") -
-    obtenerValor("juniorBebes") -
-    obtenerValor("superiorBebes") -
-    obtenerValor("suiteBebes"),
-
-resumen_pax_bc:
-    totales.cunas +
-    obtenerValor("familiarHabitacionCunas") +
-    obtenerValor("juniorHabitacionCunas") +
-    obtenerValor("superiorHabitacionCunas") +
-    obtenerValor("suiteHabitacionCunas") -
-    obtenerValor("familiarCunas") -
-    obtenerValor("juniorCunas") -
-    obtenerValor("superiorCunas") -
-    obtenerValor("suiteCunas"),
+             resumen_pax_ad: totales.adultos,
+             resumen_pax_ni: totales.ninos,
+             resumen_pax_bb: totales.bebes,
+             resumen_pax_bc: totales.cunas,
 
 resumen_pax_total:
     totalPaxFinal,
