@@ -407,7 +407,7 @@
     }
 
 
-    /* =========================
+/* =========================
    ROOMS
 ========================= */
 
@@ -2286,7 +2286,7 @@
          </section>
 
 
-         <!-- =========================
+<!-- =========================
      ROOMS
 ========================== -->
 
@@ -2862,8 +2862,8 @@
 
 
 <!-- =========================
-              NOTES
-         ========================== -->
+     NOTES
+========================== -->
 
          <section class="form-section">
 
@@ -2889,7 +2889,7 @@
 
 
 <!-- =========================
-              BOTONES
+     BOTONES
 ========================== -->
 
 <!-- =========================
@@ -3902,20 +3902,6 @@ function actualizarTotalesFinales() {
         );
     }
 
-    const resumenDiferenciaStandard = document.getElementById("resumenDiferenciaPaxStandard");
-    const resumenDiferenciaEspecial = document.getElementById("resumenDiferenciaPaxEspecial");
-
-    if (resumenDiferenciaStandard) {
-        resumenDiferenciaStandard.textContent = formatearDiferencia(
-            obtenerDiferenciaPaxHabitacionesStandard()
-        );
-    }
-
-    if (resumenDiferenciaEspecial) {
-        resumenDiferenciaEspecial.textContent = formatearDiferencia(
-            obtenerDiferenciaPaxHabitacionesEspeciales()
-        );
-    }
 }
 
 
@@ -4507,7 +4493,7 @@ const hoy =
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">NI</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BB</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BB+C</th>
-                         <th style="border:1px solid #bbb;font-size:9px;background:#f5f5f5;text-align:center;width:6.1665%;">TOTAL<br>GUESTS</th>
+                         <th style="border:1px solid #bbb;font-size:10px;background:#f5f5f5;text-align:center;width:6.1665%;">GUESTS</th>
                      </tr>
                      <tr>
                          <td style="border:1px solid #bbb;"><strong>Single</strong></td>
@@ -4600,28 +4586,28 @@ const hoy =
                                  <tr>
     <td style="border:1px solid #bbb;text-align:left;">Adults</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.adultos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("adultos")}
+        ${totales.adultos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Children (aged 3 to 12)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.ninos + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("ninos")}
+        ${totales.ninos}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Babies (aged 0 to 3)</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.bebes + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("bebes")}
+        ${totales.bebes}
     </td>
 </tr>
 
 <tr>
     <td style="border:1px solid #bbb;text-align:left;">Babies + Cot</td>
     <td style="border:1px solid #bbb;text-align:center;">
-        ${totales.cunas + obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("cunas")}
+        ${totales.cunas}
     </td>
 </tr>
 
@@ -5014,49 +5000,10 @@ diferencia_pax_especiales:
              cuadruples_pax:
                  (parseInt(cuadruples, 10) || 0) * 4,
 
-             resumen_pax_ad:
-    totales.adultos +
-    obtenerValor("familiarHabitacionAdults") +
-    obtenerValor("juniorHabitacionAdults") +
-    obtenerValor("superiorHabitacionAdults") +
-    obtenerValor("suiteHabitacionAdults") -
-    obtenerValor("familiarAdults") -
-    obtenerValor("juniorAdults") -
-    obtenerValor("superiorAdults") -
-    obtenerValor("suiteAdults"),
-
-resumen_pax_ni:
-    totales.ninos +
-    obtenerValor("familiarHabitacionNinos") +
-    obtenerValor("juniorHabitacionNinos") +
-    obtenerValor("superiorHabitacionNinos") +
-    obtenerValor("suiteHabitacionNinos") -
-    obtenerValor("familiarNinos") -
-    obtenerValor("juniorNinos") -
-    obtenerValor("superiorNinos") -
-    obtenerValor("suiteNinos"),
-
-resumen_pax_bb:
-    totales.bebes +
-    obtenerValor("familiarHabitacionBebes") +
-    obtenerValor("juniorHabitacionBebes") +
-    obtenerValor("superiorHabitacionBebes") +
-    obtenerValor("suiteHabitacionBebes") -
-    obtenerValor("familiarBebes") -
-    obtenerValor("juniorBebes") -
-    obtenerValor("superiorBebes") -
-    obtenerValor("suiteBebes"),
-
-resumen_pax_bc:
-    totales.cunas +
-    obtenerValor("familiarHabitacionCunas") +
-    obtenerValor("juniorHabitacionCunas") +
-    obtenerValor("superiorHabitacionCunas") +
-    obtenerValor("suiteHabitacionCunas") -
-    obtenerValor("familiarCunas") -
-    obtenerValor("juniorCunas") -
-    obtenerValor("superiorCunas") -
-    obtenerValor("suiteCunas"),
+             resumen_pax_ad: totales.adultos,
+             resumen_pax_ni: totales.ninos,
+             resumen_pax_bb: totales.bebes,
+             resumen_pax_bc: totales.cunas,
 
 resumen_pax_total:
     totalPaxFinal,
