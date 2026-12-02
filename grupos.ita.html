@@ -1,6 +1,6 @@
 ﻿ <!DOCTYPE html>
 
- <html lang="es-ES">
+ <html lang="it-IT">
  <head>
 
 
@@ -13,7 +13,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-
 
 
  <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,6 +186,7 @@
     object-fit: contain;
     flex-shrink: 0;
 }
+
 
 
     /* =========================
@@ -827,7 +827,7 @@
         width: 100%;
         max-width: 390px;
         margin: 15px auto 0;
-        background-color: #dbd9d9;
+        background-color: #ffffff;
         border: 1px solid #a8a8a8;
         border-radius: 5px;
         overflow: hidden;
@@ -854,6 +854,7 @@
         font-size: 10px;
         font-weight: 600;
         border-bottom: 1px solid #a8a8a8;
+        background-color: #dbd9d9;
     }
 
     .final-totals-head > div + div,
@@ -862,11 +863,12 @@
     }
 
     .final-totals-values > div {
-        padding: 7px 8px;
-        color: #1e3d70;
-        font-size: 16px;
-        font-weight: 600;
-    }
+    padding: 7px 8px;
+    color: #1e3d70;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #dbd9d9;
+}
 
     /* =========================
        MENSAJES
@@ -916,7 +918,6 @@
     ========================= */
 
     footer {
-        position: relative;
         margin-top: 50px;
         padding: 30px 20px;
 
@@ -924,10 +925,6 @@
         color: #ffffff;
 
         text-align: center;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
     }
 
     .footer-links {
@@ -936,64 +933,28 @@
         align-items: center;
         flex-wrap: wrap;
 
-        gap: 0;
-
-        margin-bottom: 0;
-    }
-
-    .footer-legal {
-        position: static;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 0;
-    }
-
-    .footer-legal a {
-        display: block;
-        padding: 17px 10px;
-        color: #ffffff;
-        background-color: #1e3d70;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
-        white-space: nowrap;
-    }
-
-    .footer-legal a:hover {
-        color: #ffffff;
-        text-decoration: none;
+        margin-bottom: 15px;
     }
 
     .footer-links a {
         display: block;
-
-        padding: 17px 15px;
+        padding: 10px 15px;
 
         color: #ffffff;
-        background-color: #1e3d70;
 
         text-decoration: none;
 
         font-size: 14px;
         font-weight: 500;
-
-        white-space: nowrap;
     }
 
     .footer-links a:hover {
-        background-color: #1e3d70;
-        color: #ffffff;
-        text-decoration: none;
+        text-decoration: underline;
     }
 
     footer p {
         color: #ffffff;
-
         font-size: 12px;
-        font-weight: 400;
-        flex-basis: 100%;
     }
 
 
@@ -1442,25 +1403,38 @@
     font-weight: 700 !important;
 }
 
-.summary-check-message {
+.summary-check-message,
+#diferenciasPaxHabitaciones {
     display: none;
     width: 100%;
-    margin-top: 6px;
-    color: #c00000;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #b94a48;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #333333;
     font-size: 12px;
     font-weight: 700;
     text-align: center;
+    line-height: 1.4;
 }
 
-.summary-check-message.show {
+.summary-check-message.show,
+#diferenciasPaxHabitaciones.show {
     display: block;
 }
 
-.summary-table .summary-check-error {
-    color: #c00000 !important;
-    font-weight: 700 !important;
-    animation: summaryBlink 2s step-start infinite;
+#diferenciasPaxHabitaciones {
+    color: #333333;
 }
+
+.summary-check-message {
+    color: #8a1f1f;
+}
+
+
 
 @keyframes summaryBlink {
     50% {
@@ -1469,6 +1443,92 @@
 }
 
 
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        position: relative;
+        margin-top: 50px;
+        padding: 30px 20px;
+
+        background-color: #1e3d70;
+        color: #ffffff;
+
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: 0;
+
+        margin-bottom: 0;
+    }
+
+    .footer-legal {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .footer-legal a {
+        display: block;
+        padding: 17px 10px;
+        color: #ffffff;
+        background-color: #1e3d70;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .footer-legal a:hover {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .footer-links a {
+        display: block;
+
+        padding: 17px 15px;
+
+        color: #ffffff;
+        background-color: #1e3d70;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 500;
+
+        white-space: nowrap;
+    }
+
+    .footer-links a:hover {
+        background-color: #1e3d70;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    footer p {
+        color: #ffffff;
+
+        font-size: 12px;
+        font-weight: 400;
+        flex-basis: 100%;
+    }
 
 
 
@@ -1482,7 +1542,7 @@
         height: 46px;
         border: none;
         border-radius: 50%;
-        background-color: #15438B;
+        background-color: #1e3d70;
         color: #ffffff;
         font-size: 27px;
         font-weight: 900;
@@ -1497,6 +1557,7 @@
     .go-top:hover {
         background-color: #cf6d17;
     }
+
 
 </style>
 
@@ -1520,8 +1581,8 @@
 
         <a
             class="nav-logo"
-            href="index.it.html"
-            aria-label="Hotel Bookings - Accueil"
+            href="index.html"
+            aria-label="Hotel Bookings - Inicio"
         >
             <img
                 src="images/hb.png"
@@ -1537,16 +1598,7 @@
 
 <!-- HOME -->
     <div class="nav-item">
-        <a href="index.it.html">
-            Home
-        </a>
-    </div>
-
-
-
-<!-- HOME -->
-    <div class="nav-item">
-        <a href="index.it.html">
+        <a href="index.html">
             Home
         </a>
     </div>
@@ -1556,7 +1608,7 @@
 
             <div class="nav-item">
 
-                <a href="https://expedia.com/affiliate/aRlmC5S
+                <a href="https://expedia.com/affiliate/uP4MDqD
 ">
                     Voli
                 </a>
@@ -1564,7 +1616,7 @@
             </div>
 
 
-            <!-- VISITA LA SPAGNA -->
+            <!-- VISITA ESPAÑA -->
 
             <div class="nav-item">
 
@@ -1577,23 +1629,23 @@
 
                 <div class="dropdown">
 
-<a href="https://expedia.com/affiliate/pWDjXnU">Madrid</a>
-<a href="https://expedia.com/affiliate/evQdzxL">Barcelona</a>
-<a href="https://expedia.com/affiliate/dWqCH16">Valencia</a>
-<a href="https://expedia.com/affiliate/xvcNjqh">Palma de Mallorca</a>
-<a href="https://expedia.com/affiliate/7BhHCae">Alicante</a>
-<a href="https://expedia.com/affiliate/LW8W1Uz">Córdoba</a>
-<a href="https://expedia.com/affiliate/ZZr81H1">Granada</a>
-<a href="https://expedia.com/affiliate/9jAXscv">Santiago de Compostela</a>
-<a href="https://expedia.com/affiliate/WIouKta">Benidorm</a>
-<a href="https://expedia.com/affiliate/MUaclUd">Segovia</a>
+<a href="https://expedia.com/affiliate/HOyKfkE">Madrid</a>
+<a href="https://expedia.com/affiliate/hRA7KUp">Barcelona</a>
+<a href="https://expedia.com/affiliate/pV9cb59">Valencia</a>
+<a href="https://expedia.com/affiliate/W9UE57g">Palma de Mallorca</a>
+<a href="https://expedia.com/affiliate/PRZ2Rul">Alicante</a>
+<a href="https://expedia.com/affiliate/iFu0u37">Córdoba</a>
+<a href="https://expedia.com/affiliate/UMvRxti">Granada</a>
+<a href="https://expedia.com/affiliate/ZFCmKRo">Santiago de Compostela</a>
+<a href="https://expedia.com/affiliate/krBOtmQ">Benidorm</a>
+<a href="https://expedia.com/affiliate/NAweQvG">Segovia</a>
 
                 </div>
 
             </div>
 
 
-            <!-- VISITA LA COSTA BRAVA -->
+            <!-- VISITA COSTA BRAVA -->
 
             <div class="nav-item">
 
@@ -1606,34 +1658,34 @@
 
                 <div class="dropdown">
 
-<a href="https://expedia.com/affiliate/0V8Fo1A">Blanes</a>
-<a href="https://expedia.com/affiliate/WTwMqyc">Lloret de Mar</a>
-<a href="https://expedia.com/affiliate/NdpOuDJ">Palafrugell</a>
-<a href="https://expedia.com/affiliate/jq9I7RX">Sant Feliu de Guíxols</a>
-<a href="https://expedia.com/affiliate/HncLyD6">Roses</a>
-<a href="https://expedia.com/affiliate/JtdDEDL">Platja d'Aro</a>
-<a href="https://expedia.com/affiliate/YoJpcH9">L'Escala</a>
-<a href="https://expedia.com/affiliate/H23fXWv">Tossa de Mar</a>
-<a href="https://expedia.com/affiliate/vw4YPlk">Cadaqués</a>
-<a href="https://expedia.com/affiliate/VqIzv2F">Begur</a>
+<a href="https://expedia.com/affiliate/ndfgNkU">Blanes</a>
+<a href="https://expedia.com/affiliate/IWP29Gu">Lloret de Mar</a>
+<a href="https://expedia.com/affiliate/D6iEkM4">Palafrugell</a>
+<a href="https://expedia.com/affiliate/zPASvyI">Sant Feliu de Guíxols</a>
+<a href="https://expedia.com/affiliate/Zsdmwrv">Roses</a>
+<a href="https://expedia.com/affiliate/wez6it2">Platja d'Aro</a>
+<a href="https://expedia.com/affiliate/LUtvaB6">L'Escala</a>
+<a href="https://expedia.com/affiliate/EGTTtGt">Tossa de Mar</a>
+<a href="https://expedia.com/affiliate/UZx4I6G">Cadaqués</a>
+<a href="https://expedia.com/affiliate/Xb4XC5a">Begur</a>
 
                 </div>
 
             </div>
 
 
-            <!-- PRENOTAZIONE GRUPPI -->
+            <!-- RESERVA DE GRUPOS -->
 
             <div class="nav-item">
 
-                <a href="grupos.ita.html">
+                <a href="grupos.esp.html">
                     Prenotazione Gruppi
                 </a>
 
             </div>
 
 
-            <!-- LINGUE -->
+            <!-- IDIOMAS -->
 
             <div class="nav-item">
 
@@ -1643,7 +1695,6 @@
                 >
                     Lingue ▾
                 </a>
-
 
                 <div class="dropdown">
         <a href="grupos.esp.html" class="language-option">
@@ -1691,7 +1742,7 @@
      <div class="page-header">
 
          <h1>
-             Prenotazione di Gruppi
+             Prenotazione di gruppi
          </h1>
 
          <p>
@@ -1845,31 +1896,31 @@
                          Seleziona il tipo di gruppo
                      </option>
 
- <option value="Turistico">
+ <option value="Turístico">
      Turistico
  </option>
- <option value="Studenti">
+ <option value="Estudiantes">
      Studenti
  </option>
- <option value="Sportivo">
+ <option value="Deportivos">
      Sportivo
  </option>
- <option value="Senior">
+ <option value="Tercera edad">
      Senior
  </option>
- <option value="Business">
+ <option value="Negocios">
      Business
  </option>
- <option value="Professionale">
+ <option value="Profesionales">
      Professionale
  </option>
- <option value="Convenzioni">
+ <option value="Convenciones">
      Convenzioni
  </option>
- <option value="Musica e feste">
+ <option value="Music & Parties">
      Musica e feste
  </option>
- <option value="Altro">
+ <option value="Otros">
      Altro
  </option>
 
@@ -1904,7 +1955,7 @@
                          type="text"
                          id="destino"
                          name="destino"
-                         placeholder"Città o destinazione"
+                         placeholder"Ciudad o destino"
                          required
                      >
 
@@ -1931,10 +1982,10 @@
     </option>
 
     <option value="Hostal">
-        Hostal
+                Hostal
     </option>
 
-    <option value="Appartamenti">
+    <option value="Apartamentos">
         Appartamenti
     </option>
 
@@ -1942,7 +1993,7 @@
         Resort
     </option>
 
-    <option value="Altro">
+    <option value="Otros">
         Altro
     </option>
 </select>
@@ -2018,23 +2069,23 @@
                              Seleziona il regime di trattamento
                          </option>
 
-                         <option value="Solo Pernottamento">
+                         <option value="Solo Alojamiento">
                              Solo Pernottamento
                          </option>
 
-                         <option value="Pernottamento e Colazione">
+                         <option value="Alojamiento y Desayuno">
                              Pernottamento e Colazione
                          </option>
 
-                         <option value="Mezza Pensione">
+                         <option value="Media Pensión">
                              Mezza Pensione
                          </option>
 
-                         <option value="Pensione Completa">
+                         <option value="Pensión Completa">
                              Pensione Completa
                          </option>
 
-                         <option value="All Inclusive">
+                         <option value="Todo Incluido">
                              All inclusive
                          </option>
 
@@ -2111,7 +2162,7 @@
 
 <div class="persons-section-row">
     <div class="persons-section-label">
-        TOTALE PERSONE
+        TOTALE PAX
     </div>
     <div class="persons-section-value">
         <span id="totalPaxStandard"></span>
@@ -2176,7 +2227,7 @@
 
 <div class="persons-section-row">
     <div class="persons-section-label">
-        TOTALE PERSONE
+        TOTALE PAX
     </div>
     <div class="persons-section-value">
         <span id="totalPaxEspeciales"></span>
@@ -2218,7 +2269,7 @@
                  </div>
 
                  <div class="total-box total-box-final">
-                     <span class="total-box-label">TOTALE PERSONE</span>
+                     <span class="total-box-label">TOTALE PAX</span>
                      <span class="total-box-value" id="totalPax"></span>
                  </div>
 
@@ -2235,7 +2286,7 @@
          </section>
 
 
-         <!-- =========================
+<!-- =========================
      ROOMS
 ========================== -->
 
@@ -2372,15 +2423,15 @@
                                 <select id="familiarHabitacionAdults" name="familiarHabitacionAdults"></select>
                             </div>
                             <div>
-                                <span>BAM</span>
+                                <span>NEO</span>
                                 <select id="familiarHabitacionNinos" name="familiarHabitacionNinos"></select>
                             </div>
                             <div>
-                                <span>NEO</span>
+                                <span>BAM</span>
                                 <select id="familiarHabitacionBebes" name="familiarHabitacionBebes"></select>
                             </div>
                             <div>
-                                <span>NEO+C</span>
+                                <span>BAM+C</span>
                                 <select id="familiarHabitacionCunas" name="familiarHabitacionCunas"></select>
                             </div>
                         </div>
@@ -2406,15 +2457,15 @@
                                 <select id="juniorHabitacionAdults" name="juniorHabitacionAdults"></select>
                             </div>
                             <div>
-                                <span>BAM</span>
+                                <span>NEO</span>
                                 <select id="juniorHabitacionNinos" name="juniorHabitacionNinos"></select>
                             </div>
                             <div>
-                                <span>NEO</span>
+                                <span>BAM</span>
                                 <select id="juniorHabitacionBebes" name="juniorHabitacionBebes"></select>
                             </div>
                             <div>
-                                <span>NEO+C</span>
+                                <span>BAM+C</span>
                                 <select id="juniorHabitacionCunas" name="juniorHabitacionCunas"></select>
                             </div>
                         </div>
@@ -2440,15 +2491,15 @@
                                 <select id="superiorHabitacionAdults" name="superiorHabitacionAdults"></select>
                             </div>
                             <div>
-                                <span>BAM</span>
+                                <span>NEO</span>
                                 <select id="superiorHabitacionNinos" name="superiorHabitacionNinos"></select>
                             </div>
                             <div>
-                                <span>NEO</span>
+                                <span>BAM</span>
                                 <select id="superiorHabitacionBebes" name="superiorHabitacionBebes"></select>
                             </div>
                             <div>
-                                <span>NEO+C</span>
+                                <span>BAM+C</span>
                                 <select id="superiorHabitacionCunas" name="superiorHabitacionCunas"></select>
                             </div>
                         </div>
@@ -2474,15 +2525,15 @@
                                 <select id="suiteHabitacionAdults" name="suiteHabitacionAdults"></select>
                             </div>
                             <div>
-                                <span>BAM</span>
+                                <span>NEO</span>
                                 <select id="suiteHabitacionNinos" name="suiteHabitacionNinos"></select>
                             </div>
                             <div>
-                                <span>NEO</span>
+                                <span>BAM</span>
                                 <select id="suiteHabitacionBebes" name="suiteHabitacionBebes"></select>
                             </div>
                             <div>
-                                <span>NEO+C</span>
+                                <span>BAM+C</span>
                                 <select id="suiteHabitacionCunas" name="suiteHabitacionCunas"></select>
                             </div>
                         </div>
@@ -2504,19 +2555,19 @@
                             <span id="totalHabitacionesEspecialesAD"></span>
                         </div>
                         <div>
-                            <span>BAM</span>
+                            <span>NEO</span>
                             <span id="totalHabitacionesEspecialesNI"></span>
                         </div>
                         <div>
-                            <span>NEO</span>
+                            <span>BAM</span>
                             <span id="totalHabitacionesEspecialesBE"></span>
                         </div>
                         <div>
-                            <span>NEO+C</span>
+                            <span>BAM+C</span>
                             <span id="totalHabitacionesEspecialesCunas"></span>
                         </div>
                         <div>
-                            <span>TOTALE PERSONE</span>
+                            <span>TOTALE PAX</span>
                             <span id="totalPaxHabitacionesEspeciales"></span>
                         </div>
                     </div>
@@ -2582,7 +2633,7 @@
 
 
         <div class="total-box total-box-final">
-            <span class="total-box-label">TOTALE CAMERE</span>
+            <span class="total-box-label">TOTALE</span>
             <span class="total-box-value" id="totalHabitaciones"></span>
         </div>
 
@@ -2643,18 +2694,18 @@
                 </tr>
                 <tr>
                     <th rowspan="2">TIPO</th>
-                    <th rowspan="2">N.</th>
+                    <th rowspan="2">N. CAMERE</th>
                     <th rowspan="2" class="summary-standard-edge">PAX</th>
                     <th rowspan="2">TIPO</th>
-                    <th rowspan="2">N.</th>
+                    <th rowspan="2">N. CAMERE</th>
                     <th colspan="4">PAX</th>
                     <th rowspan="2" class="summary-special-bold">TOTALE PAX</th>
                 </tr>
                 <tr>
                     <th>AD</th>
-                    <th>BAM</th>
                     <th>NEO</th>
-                    <th>NEO+C</th>
+                    <th>BAM</th>
+                    <th>BAM+C</th>
                 </tr>
             </thead>
 
@@ -2676,12 +2727,12 @@
                     <td id="resumenFamiliarTotal" class="summary-special-bold"></td>
                 </tr>
                 <tr>
-                    <td>BAM</td>
+                    <td>NEO</td>
                     <td id="resumenStandardNI"></td>
                     <td>DBL</td>
                     <td id="resumenHabitacionesDouble"></td>
                     <td id="resumenCapacidadDouble" class="summary-standard-edge"></td>
-                    <td>BAM</td>
+                    <td>NEO</td>
                     <td id="resumenEspecialNI"></td>
                     <td>JUN</td>
                     <td id="resumenJuniorHabitaciones"></td>
@@ -2692,12 +2743,12 @@
                     <td id="resumenJuniorTotal" class="summary-special-bold"></td>
                 </tr>
                 <tr>
-                    <td>NEO</td>
+                    <td>BAM</td>
                     <td id="resumenStandardBB"></td>
                     <td>TRI</td>
                     <td id="resumenHabitacionesTriple"></td>
                     <td id="resumenCapacidadTriple" class="summary-standard-edge"></td>
-                    <td>NEO</td>
+                    <td>BAM</td>
                     <td id="resumenEspecialBB"></td>
                     <td>SUP</td>
                     <td id="resumenSuperiorHabitaciones"></td>
@@ -2708,12 +2759,12 @@
                     <td id="resumenSuperiorTotal" class="summary-special-bold"></td>
                 </tr>
                 <tr>
-                    <td>NEO+C</td>
+                    <td>BAM+C</td>
                     <td id="resumenStandardBC"></td>
                     <td>QUAD</td>
                     <td id="resumenHabitacionesCuadruples"></td>
                     <td id="resumenCapacidadCuadruples" class="summary-standard-edge"></td>
-                    <td>NEO+C</td>
+                    <td> BAM+C</td>
                     <td id="resumenEspecialBC"></td>
                     <td>SUI</td>
                     <td id="resumenSuiteHabitaciones"></td>
@@ -2770,22 +2821,33 @@
                     <td id="resumenEspecialPaxTotal" class="summary-special-bold" style="font-weight: 700;"></td>
                 </tr>
             </tbody>
-        </table>
-
-        <div id="resumenCheckMessage" class="summary-check-message"></div>
-
+                </table>
     </div>
+
+    <div id="resumenCheckMessage" class="summary-check-message"></div>
 
 </section>
 
+<div id="diferenciasPaxHabitaciones" class="summary-differences"
+     style="margin-top:12px; padding:10px; border:1px solid #ccc; border-radius:5px;">
 
+    <div style="display:flex; justify-content:space-between; padding:5px 0;">
+        <strong>DIFFERENZA PAX CAMERE STANDARD</strong>
+        <strong id="diferenciaPaxStandard"></strong>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; padding:5px 0;">
+        <strong>DIFFERENZA PAX CAMERE SPECIALI</strong>
+        <strong id="diferenciaPaxEspecial"></strong>
+    </div>
+</div>
 
 
          <div class="final-totals-box">
     <div class="final-totals-title">TOTALI</div>
     <div class="final-totals-head">
         <div>CAMERE</div>
-        <div>PERSONE</div>
+        <div>PAX</div>
     </div>
     <div class="final-totals-values">
         <div id="totalHabitacionesFinal"></div>
@@ -2794,7 +2856,7 @@
 </div>
 
 
-<!-- =========================
+         <!-- =========================
               OBSERVACIONES
          ========================== -->
 
@@ -2813,7 +2875,7 @@
                  <textarea
                      id="observaciones"
                      name="observaciones"
-                     placeholder"Inserisci qui eventuali informazioni aggiuntive..."
+                     placeholder"Introduzca cualquier información adicional aquí..."
                  ></textarea>
 
              </div>
@@ -2831,25 +2893,25 @@
 
 <div style="margin:0 0 24px;color:#666666;font-size:12px;line-height:1.5;text-align:justify;">
 
-<p style="margin:0 0 12px;text-align:justify;">
-    <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings è un servizio online che fornisce sistemazioni per gruppi in hotel, appartamenti, resort, ecc.
-</p>
+    <p style="margin:0 0 12px;text-align:justify;">
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings è un servizio online che offre sistemazioni per gruppi in hotel, appartamenti, resort, ecc.
+    </p>
 
-<p style="margin:0 0 12px;text-align:justify;">
-    <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings informa che, una volta individuata la sistemazione per il gruppo del richiedente, il fornitore dell’alloggio gestirà direttamente con il richiedente tutti gli aspetti relativi al gruppo, comprese le liste delle camere, le richieste, la conferma, la fatturazione, ecc.
-</p>
+    <p style="margin:0 0 12px;text-align:justify;">
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings informa che, una volta trovata la sistemazione per il gruppo del richiedente, il fornitore dell'alloggio gestirà direttamente con il richiedente tutti gli aspetti relativi al gruppo, agli elenchi delle camere, alle richieste, alla conferma, alla fatturazione, ecc.
+    </p>
 
-<p style="margin:0 0 12px;text-align:justify;">
-    <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings addebiterà il 10% del costo totale della prenotazione di gruppo, da corrispondere prima dell’arrivo del gruppo presso la struttura ricettiva.
-</p>
+    <p style="margin:0 0 12px;text-align:justify;">
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings addebiterà il 10% del costo totale della prenotazione di gruppo, da pagare prima dell'arrivo del gruppo presso la struttura ricettiva.
+    </p>
 
-<p style="margin:0 0 12px;text-align:justify;">
-    <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings Ltd., in qualità di titolare del trattamento dei dati e del sito web, in conformità alla normativa applicabile e, in particolare, al Regolamento (UE) 2016/679 del Parlamento Europeo e del Consiglio del 27 aprile 2016 relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali e alla libera circolazione di tali dati (GDPR), informa che sono state adottate misure tecniche e organizzative adeguate per garantire e proteggere la riservatezza, l’integrità e la disponibilità dei dati personali.
-</p>
+    <p style="margin:0 0 12px;text-align:justify;">
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings Ltd., in qualità di titolare del trattamento dei dati e del sito web, in conformità alla normativa applicabile e, in particolare, al Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio del 27 aprile 2016 relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali e alla libera circolazione di tali dati (GDPR), nonché alla Legge 34/2002 dell'11 luglio sui servizi della società dell'informazione e sul commercio elettronico (LSSI-CE), informa che sono state adottate misure tecniche e organizzative per garantire e proteggere la riservatezza, l'integrità e la disponibilità dei dati personali.
+    </p>
 
-<p style="margin:0;text-align:justify;">
-    <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings non si assume alcuna responsabilità per eventuali comportamenti o danni causati dai clienti.
-</p>
+    <p style="margin:0;text-align:justify;">
+        <strong style="font-weight:700;">•</strong>&nbsp;HotelBookings non si assume alcuna responsabilità per eventuali comportamenti o danni causati dai clienti.
+    </p>
 
 </div>
 
@@ -2857,7 +2919,7 @@
          <div class="form-actions">
 
              <a
-                 href="index.it.html"
+                 href="index.html"
                  class="btn btn-secondary"
              >
                  Indietro
@@ -2896,22 +2958,22 @@
  <footer>
 
         <div class="footer-legal">
-            <a href="aviso.it.html">Note legali</a>
-            <a href="privacidad.it.html">Informativa sulla privacy</a>
+            <a href="aviso.es.html">Note legali</a>
+            <a href="privacidad.es.html">Informativa sulla privacy</a>
         </div>
 
         <div class="footer-links">
 
-            <a href="https://expedia.com/affiliate/shn7qdL
+            <a href="https://expedia.com/affiliate/K8IW6sG
 ">
                 Destinazioni
             </a>
 
-            <a href="grupos.ita.html">
+            <a href="grupos.esp.html">
                 Prenotazione Gruppi
             </a>
 
-            <a href="contacto.it.html">
+            <a href="contacto.es.html">
                 Contatti
             </a>
 
@@ -3560,12 +3622,13 @@ actualizarSummary();
             valores[id] === 0 ? "" : valores[id];
     }
 });
+
          });
 
          const especialTotal =
              especialAD + especialNI + especialBB + especialBC;
 
-         // Los totales de AD, NI, NEO y NEO+C de las ROOMS ESPECIALES
+         // Los totales de AD, NI, BB y BB+C de las ROOMS ESPECIALES
          // deben coincidir por separado con los totales introducidos en
          // "N.º DE PAX EN HABITACIONES ESPECIALES".
          const especialADIntroducidos =
@@ -3608,7 +3671,7 @@ actualizarSummary();
              document.getElementById("resumenEspecialPaxTotal");
 
          // La capacidad de camas Standard se calcula solo con AD + NI.
-         // Los bebés (NEO + NEO+C) no ocupan cama, pero sí cuentan en el TOTAL PAX.
+         // Los bebés (BB + BB+C) no ocupan cama, pero sí cuentan en el TOTAL PAX.
          const capacidadStandardConBebes =
              capacidadStandard + standardBB + standardBC;
 
@@ -3621,16 +3684,17 @@ actualizarSummary();
              especialBB !== especialBBIntroducidos ||
              especialBC !== especialBCIntroducidos;
 
-         if (resumenCheckMessage) {
-             if (standardDescuadre || especialDescuadre) {
-                 resumenCheckMessage.innerHTML =
-                     "I DATI INSERITI NELLE SEZIONI «Numero di ospiti» E «Numero di camere» NON CORRISPONDONO.<br>SI PREGA DI VERIFICARLI.";
-                 resumenCheckMessage.classList.add("show");
-             } else {
-                 resumenCheckMessage.textContent = "";
-                 resumenCheckMessage.classList.remove("show");
-             }
-         }
+if (resumenCheckMessage) {
+    if (standardDescuadre || especialDescuadre) {
+        resumenCheckMessage.innerHTML =
+            "I DATI INSERITI NELLE SEZIONI «NUMERO DI PERSONE» E «NUMERO DI CAMERE» NON COINCIDONO.<br>PER FAVORE, VERIFICARE.";
+
+        resumenCheckMessage.classList.add("show");
+    } else {
+        resumenCheckMessage.innerHTML = "";
+        resumenCheckMessage.classList.remove("show");
+    }
+}
 
          if (standardPaxTotalElemento) {
              standardPaxTotalElemento.classList.toggle(
@@ -3645,6 +3709,21 @@ actualizarSummary();
                  especialDescuadre
              );
          }
+
+
+// Mostrar u ocultar el cuadro independiente de diferencias.
+const diferenciasPaxHabitaciones =
+    document.getElementById("diferenciasPaxHabitaciones");
+
+if (diferenciasPaxHabitaciones) {
+    if (standardDescuadre || especialDescuadre) {
+        diferenciasPaxHabitaciones.classList.add("show");
+    } else {
+        diferenciasPaxHabitaciones.classList.remove("show");
+    }
+}
+
+
 
          const valoresSummary = {
              resumenStandardAD: standardAD,
@@ -3664,11 +3743,11 @@ actualizarSummary();
              resumenBebesHabitaciones: standardBB,
              resumenBebesCunaHabitaciones: standardBC,
              resumenHabitacionesStandardTotal: totalHabitacionesStandardSummary,
-             resumenEspecialAD: especialAD,
-             resumenEspecialNI: especialNI,
-             resumenEspecialBB: especialBB,
-             resumenEspecialBC: especialBC,
-             resumenEspecialTotal: especialTotal,
+             resumenEspecialAD: especialADIntroducidos,
+             resumenEspecialNI: especialNIIntroducidos,
+             resumenEspecialBB: especialBBIntroducidos,
+             resumenEspecialBC: especialBCIntroducidos,
+             resumenEspecialTotal: especialPaxIntroducidas,
              resumenEspecialHabitacionesTotal: especialHabitaciones,
              resumenEspecialADTotal: especialAD,
              resumenEspecialNITotal: especialNI,
@@ -3679,34 +3758,148 @@ actualizarSummary();
 
          Object.keys(valoresSummary).forEach(function(id) {
     const elemento = document.getElementById(id);
-
     if (elemento) {
         elemento.textContent =
             valoresSummary[id] === 0 ? "" : valoresSummary[id];
     }
 });
+
      }
 
-     /* =========================
-        TOTALS FINALES
-     ========================== */
 
-     function actualizarTotalesFinales() {
-         const habitaciones = document.getElementById("totalHabitaciones");
-         const pax = document.getElementById("totalPax");
-         const habitacionesFinal = document.getElementById("totalHabitacionesFinal");
-         const paxFinal = document.getElementById("totalPaxFinal");
+/* =========================
+   TOTALS FINALES
+========================== */
 
-         if (habitacionesFinal) {
-             habitacionesFinal.textContent =
-                 habitaciones ? habitaciones.textContent : "0";
-         }
+function obtenerPaxAsignadosHabitacionesEspeciales() {
+    return ["familiar", "junior", "superior", "suite"].reduce(function(total, tipo) {
+        return total
+            + obtenerValor(tipo + "HabitacionAdults")
+            + obtenerValor(tipo + "HabitacionNinos")
+            + obtenerValor(tipo + "HabitacionBebes")
+            + obtenerValor(tipo + "HabitacionCunas");
+    }, 0);
+}
 
-         if (paxFinal) {
-             paxFinal.textContent =
-                 pax ? pax.textContent : "0";
-         }
-     }
+function obtenerPaxEspecialesIntroducidos() {
+    return ["familiar", "junior", "superior", "suite"].reduce(function(total, tipo) {
+        return total
+            + obtenerValor(tipo + "Adults")
+            + obtenerValor(tipo + "Ninos")
+            + obtenerValor(tipo + "Bebes")
+            + obtenerValor(tipo + "Cunas");
+    }, 0);
+}
+
+// PAX declarados en habitaciones estándar.
+function obtenerPaxStandardIntroducidos() {
+    return obtenerValor("adultos")
+        + obtenerValor("ninos")
+        + obtenerValor("bebes")
+        + obtenerValor("cunas");
+}
+
+// Capacidad estándar, incluyendo bebés y cunas como PAX.
+function obtenerCapacidadHabitacionesStandard() {
+    return obtenerValor("individuales")
+        + (obtenerValor("doblesDouble") * 2)
+        + (obtenerValor("doblesTwin") * 2)
+        + (obtenerValor("triples") * 3)
+        + (obtenerValor("cuadruples") * 4)
+        + obtenerValor("bebes")
+        + obtenerValor("cunas");
+}
+
+// DIFERENCIA ESTÁNDAR = CAPACIDAD - PAX DECLARADOS.
+function obtenerDiferenciaPaxHabitacionesStandard() {
+    return obtenerCapacidadHabitacionesStandard()
+        - obtenerPaxStandardIntroducidos();
+}
+
+// DIFERENCIA ESPECIAL = PAX ASIGNADOS - PAX DECLARADOS.
+function obtenerDiferenciaPaxHabitacionesEspeciales() {
+    return obtenerPaxAsignadosHabitacionesEspeciales()
+        - obtenerPaxEspecialesIntroducidos();
+}
+
+
+// DIFERENCIA DE HABITACIONES ESPECIALES POR CATEGORÍA.
+function obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria(categoria) {
+
+    const categorias = {
+        adultos: "Adults",
+        ninos: "Ninos",
+        bebes: "Bebes",
+        cunas: "Cunas"
+    };
+
+    const sufijo = categorias[categoria];
+
+    if (!sufijo) {
+        return 0;
+    }
+
+    const tipos = ["familiar", "junior", "superior", "suite"];
+
+    const paxAsignados = tipos.reduce(function(total, tipo) {
+        return total + obtenerValor(tipo + "Habitacion" + sufijo);
+    }, 0);
+
+    const paxIntroducidos = tipos.reduce(function(total, tipo) {
+        return total + obtenerValor(tipo + sufijo);
+    }, 0);
+
+    return paxAsignados - paxIntroducidos;
+}
+
+
+
+// TOTAL FINAL = CAPACIDAD ESTÁNDAR + PAX ASIGNADOS ESPECIALES.
+function obtenerTotalPaxFinal() {
+    return obtenerCapacidadHabitacionesStandard()
+        + obtenerPaxAsignadosHabitacionesEspeciales();
+}
+
+// Formato de diferencias: +2, −2 o 0.
+function formatearDiferencia(valor) {
+    if (valor > 0) return "+" + valor;
+    if (valor < 0) return "-" + Math.abs(valor);
+    return "";
+}
+
+function actualizarTotalesFinales() {
+    const habitaciones = document.getElementById("totalHabitaciones");
+    const habitacionesFinal = document.getElementById("totalHabitacionesFinal");
+    const paxFinal = document.getElementById("totalPaxFinal");
+
+    if (habitacionesFinal) {
+        habitacionesFinal.textContent = habitaciones
+            ? habitaciones.textContent
+            : "0";
+    }
+
+    if (paxFinal) {
+        paxFinal.textContent = obtenerTotalPaxFinal();
+    }
+
+    const diferenciaStandard = document.getElementById("diferenciaPaxStandard");
+    const diferenciaEspecial = document.getElementById("diferenciaPaxEspecial");
+
+    if (diferenciaStandard) {
+        diferenciaStandard.textContent = formatearDiferencia(
+            obtenerDiferenciaPaxHabitacionesStandard()
+        );
+    }
+
+    if (diferenciaEspecial) {
+        diferenciaEspecial.textContent = formatearDiferencia(
+            obtenerDiferenciaPaxHabitacionesEspeciales()
+        );
+    }
+}
+
+
+
 
      /* =========================
         ACTUALIZACIÓN AUTOMÁTICA
@@ -3798,9 +3991,7 @@ actualizarSummary();
 
              if (elemento) {
                  elemento.addEventListener("change", function() {
-                     actualizarTotalesHabitacionesEspeciales();
-                     calcularTotalPaxHabitacionesEspeciales();
-                     actualizarSummary();
+                     calcularTotales();
                  });
              }
          });
@@ -3811,10 +4002,12 @@ actualizarSummary();
         FECHA MÍNIMA
      ========================== */
 
-     const hoy =
-         new Date()
-             .toISOString()
-             .split("T")[0];
+     const ahora = new Date();
+
+const hoy =
+    ahora.getFullYear() + "-" +
+    String(ahora.getMonth() + 1).padStart(2, "0") + "-" +
+    String(ahora.getDate()).padStart(2, "0");
 
      document
          .getElementById("entrada")
@@ -3899,7 +4092,7 @@ actualizarSummary();
 
          btnEnviar.disabled = true;
          btnEnviar.textContent =
-             "Invio in corso...";
+             "Enviando...";
 
 
          const entrada =
@@ -4045,55 +4238,55 @@ actualizarSummary();
          ========================== */
 
          const familiarAdults =
-             obtenerValor("familiarHabitacionAdults");
+             obtenerValor("familiarAdults");
 
          const familiarNinos =
-             obtenerValor("familiarHabitacionNinos");
+             obtenerValor("familiarNinos");
 
          const familiarBebes =
-             obtenerValor("familiarHabitacionBebes");
+             obtenerValor("familiarBebes");
 
          const familiarCunas =
-             obtenerValor("familiarHabitacionCunas");
+             obtenerValor("familiarCunas");
 
 
          const juniorAdults =
-             obtenerValor("juniorHabitacionAdults");
+             obtenerValor("juniorAdults");
 
          const juniorNinos =
-             obtenerValor("juniorHabitacionNinos");
+             obtenerValor("juniorNinos");
 
          const juniorBebes =
-             obtenerValor("juniorHabitacionBebes");
+             obtenerValor("juniorBebes");
 
          const juniorCunas =
-             obtenerValor("juniorHabitacionCunas");
+             obtenerValor("juniorCunas");
 
 
          const superiorAdults =
-             obtenerValor("superiorHabitacionAdults");
+             obtenerValor("superiorAdults");
 
          const superiorNinos =
-             obtenerValor("superiorHabitacionNinos");
+             obtenerValor("superiorNinos");
 
          const superiorBebes =
-             obtenerValor("superiorHabitacionBebes");
+             obtenerValor("superiorBebes");
 
          const superiorCunas =
-             obtenerValor("superiorHabitacionCunas");
+             obtenerValor("superiorCunas");
 
 
          const suiteAdults =
-             obtenerValor("suiteHabitacionAdults");
+             obtenerValor("suiteAdults");
 
          const suiteNinos =
-             obtenerValor("suiteHabitacionNinos");
+             obtenerValor("suiteNinos");
 
          const suiteBebes =
-             obtenerValor("suiteHabitacionBebes");
+             obtenerValor("suiteBebes");
 
          const suiteCunas =
-             obtenerValor("suiteHabitacionCunas");
+             obtenerValor("suiteCunas");
 
 
          /* =========================
@@ -4102,89 +4295,187 @@ actualizarSummary();
 
 
          /* =========================
+            DATOS REALES DE ROOMS ESPECIALES PARA LA COPIA DEL USUARIO
+            (son los campos que aparecen en la tabla N.º DE HABITACIONES ESPECIALES)
+         ========================== */
+
+         const usuarioFamiliarAdults = obtenerValor("familiarHabitacionAdults");
+         const usuarioFamiliarNinos = obtenerValor("familiarHabitacionNinos");
+         const usuarioFamiliarBebes = obtenerValor("familiarHabitacionBebes");
+         const usuarioFamiliarCunas = obtenerValor("familiarHabitacionCunas");
+
+         const usuarioJuniorAdults = obtenerValor("juniorHabitacionAdults");
+         const usuarioJuniorNinos = obtenerValor("juniorHabitacionNinos");
+         const usuarioJuniorBebes = obtenerValor("juniorHabitacionBebes");
+         const usuarioJuniorCunas = obtenerValor("juniorHabitacionCunas");
+
+         const usuarioSuperiorAdults = obtenerValor("superiorHabitacionAdults");
+         const usuarioSuperiorNinos = obtenerValor("superiorHabitacionNinos");
+         const usuarioSuperiorBebes = obtenerValor("superiorHabitacionBebes");
+         const usuarioSuperiorCunas = obtenerValor("superiorHabitacionCunas");
+
+         const usuarioSuiteAdults = obtenerValor("suiteHabitacionAdults");
+         const usuarioSuiteNinos = obtenerValor("suiteHabitacionNinos");
+         const usuarioSuiteBebes = obtenerValor("suiteHabitacionBebes");
+         const usuarioSuiteCunas = obtenerValor("suiteHabitacionCunas");
+
+
+         /* =========================
             COPIA PARA EL USUARIO
          ========================== */
 
          const asunto_usuario =
              "Nuova richiesta di prenotazione di gruppo " +
-             nombreGrupoLimpio;
+             nombreGrupoLimpio + ".";
 
          const mensaje_usuario = `
              <div style="font-family:Arial,Helvetica,sans-serif;color:#222;max-width:900px;margin:0 auto;font-size:13px;line-height:1.35;">
 
                  <div style="text-align:center;margin-bottom:18px;">
-                     <div style="font-size:18px;font-weight:700;letter-spacing:.5px;">PRENOTAZIONI ALBERGHIERE</div>
-                     <div style="font-size:16px;font-weight:700;margin-top:5px;">Nuova richiesta di prenotazione di gruppo ${escapeHTML(nombreGrupoLimpio)}</div>
+                     <div style="font-size:18px;font-weight:700;letter-spacing:.5px;">RESERVAS DE HOTEL</div>
+                     <div style="font-size:16px;font-weight:700;margin-top:5px;">Nueva Solicitud de Reserva Grupo ${escapeHTML(nombreGrupoLimpio)}</div>
                  </div>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">DATI DI CONTATTO</h3>
                  <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
-                     <tr><td width="50%"><strong>Nome completo:</strong> ${escapeHTML(nombre)}</td><td width="50%"><strong>Azienda / Agenzia di viaggi:</strong> ${escapeHTML(empresa || "Nessuna")}</td></tr>
+                     <tr><td width="50%"><strong>Nome e cognome:</strong> ${escapeHTML(nombre)}</td><td width="50%"><strong>Azienda / Agenzia di viaggi:</strong> ${escapeHTML(empresa || "Ninguna")}</td></tr>
                      <tr><td><strong>Email:</strong> ${escapeHTML(email)}</td><td><strong>Telefono:</strong> ${escapeHTML(telefono)}</td></tr>
                  </table>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">GRUPPO</h3>
                  <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
-                     <tr><td width="50%"><strong>Nome del gruppo:</strong> ${escapeHTML(nombreGrupoLimpio)}</td><td width="50%"><strong>Tipo di gruppo:</strong> ${escapeHTML(tipoGrupo || "Nessuna")}</td></tr>
+                     <tr><td width="50%"><strong>Nome del gruppo:</strong> ${escapeHTML(nombreGrupoLimpio)}</td><td width="50%"><strong>Tipologia di gruppo:</strong> ${escapeHTML(tipoGrupo || "Ninguna")}</td></tr>
                  </table>
 
                  <h3 style="margin:14px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">DESTINAZIONE E ALLOGGIO</h3>
                  <table width="100%" cellspacing="0" cellpadding="4" style="border-collapse:collapse;">
                      <tr><td width="50%"><strong>Destinazione:</strong> ${escapeHTML(destino)}</td><td width="50%"><strong>Alloggio:</strong> ${escapeHTML(alojamiento)}</td></tr>
                      <tr><td><strong>Arrivo:</strong> ${escapeHTML(formatearFecha(entrada))}</td><td><strong>Partenza:</strong> ${escapeHTML(formatearFecha(salida))}</td></tr>
-                     <tr><td><strong>Giorni:</strong> ${calcularDias(entrada, salida)}</td><td><strong>Regime:</strong> ${escapeHTML(regimen)}</td></tr>
+                     <tr><td><strong>Giorni:</strong> ${calcularDias(entrada, salida)}</td><td><strong>Regime di trattamento:</strong> ${escapeHTML(regimen)}</td></tr>
                  </table>
 
-                 <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NUMERO DI PAX</h3>
-                 <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;table-layout:fixed;">
-                     <tr>
-                         <th width="50%" style="border:1px solid #bbb;border-right:4px solid #000;background:#e9e9e9;text-align:center;">N. PAX IN CAMERE STANDARD<br><span style="font-size:11px;font-weight:normal;">Singola, Doppia, Tripla, Quadrupla</span></th>
-                         <th width="50%" style="border:1px solid #bbb;background:#e9e9e9;text-align:center;">N. PAX IN CAMERE SPECIALI<br><span style="font-size:11px;font-weight:normal;">Familiaree, Junior, Superior, Suite</span></th>
-                     </tr>
-                     <tr><td style="border:1px solid #bbb;border-right:4px solid #000;">
-        <strong>Adulti:</strong> ${obtenerValor("adultos")}
-    </td><td style="border:1px solid #bbb;">
-        <strong>Adulti:</strong> ${familiarAdults + juniorAdults + superiorAdults + suiteAdults}
-    </td></tr>
-                     <tr><td style="border:1px solid #bbb;border-right:4px solid #000;">
-        <strong>Bambini (da 3 a 12 anni):</strong> ${obtenerValor("ninos")}
-    </td><td style="border:1px solid #bbb;">
-        <strong>Bambini (da 3 a 12 anni):</strong> ${familiarNinos + juniorNinos + superiorNinos + suiteNinos}
-    </td></tr>
-                     
-<tr><td style="border:1px solid #bbb;border-right:4px solid #000;"><strong>Neonati (da 0 a 3 anni):</strong> ${obtenerValor("bebes")}</td><td style="border:1px solid #bbb;"><strong>Neonati (da 0 a 3 anni):</strong> ${familiarBebes + juniorBebes + superiorBebes + suiteBebes}</td></tr>
 
+<h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NUMERO DI PERSONE</h3>
 
-                     <tr><td style="border:1px solid #bbb;border-right:4px solid #000;"><strong>Neonati + Culla:</strong> ${obtenerValor("cunas")}</td><td style="border:1px solid #bbb;"><strong>Neonati + Culla:</strong> ${familiarCunas + juniorCunas + superiorCunas + suiteCunas}</td></tr>
-                     <tr><td style="border:1px solid #bbb;border-right:4px solid #000;"><strong>TOTALE PAX:</strong> ${obtenerValor("adultos") +
-  obtenerValor("ninos") +
-  obtenerValor("bebes") +
-  obtenerValor("cunas")}</td><td style="border:1px solid #bbb;">
-        <strong>TOTALE PAX:</strong>
-        ${obtenerValor("adultos") +
-  obtenerValor("ninos") +
-  obtenerValor("bebes") +
-  obtenerValor("cunas")}
-    </td></tr>
-                 </table>
+<table width="100%" cellspacing="0" cellpadding="5"
+    style="border-collapse:collapse;table-layout:fixed;">
+
+    <tr>
+        <th width="50%" style="border:1px solid #bbb;border-right:4px solid #000;background:#e9e9e9;text-align:center;">
+            N. PERSONE IN CAMERE STANDARD<br>
+            <span style="font-size:11px;font-weight:normal;">Camera singola, Camera doppia, Camera tripla, Camera quadrupla</span>
+        </th>
+        <th width="50%" style="border:1px solid #bbb;background:#e9e9e9;text-align:center;">
+            N. PERSONE IN CAMERE SPECIALI<br>
+            <span style="font-size:11px;font-weight:normal;">Camera familiare, Junior, Camera Superior, Suite</span>
+        </th>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid #bbb;border-right:4px solid #000;">
+            <strong>Adulti:</strong> ${obtenerValor("adultos")}
+        </td>
+        <td style="border:1px solid #bbb;">
+            <strong>Adulti:</strong> ${
+                obtenerValor("familiarAdults") +
+                obtenerValor("juniorAdults") +
+                obtenerValor("superiorAdults") +
+                obtenerValor("suiteAdults")
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid #bbb;border-right:4px solid #000;">
+            <strong>Bambini (da 3 a 12 anni):</strong> ${obtenerValor("ninos")}
+        </td>
+        <td style="border:1px solid #bbb;">
+            <strong>Bambini (da 3 a 12 anni):</strong> ${
+                obtenerValor("familiarNinos") +
+                obtenerValor("juniorNinos") +
+                obtenerValor("superiorNinos") +
+                obtenerValor("suiteNinos")
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid #bbb;border-right:4px solid #000;">
+            <strong>Neonati (da 0 a 3 anni):</strong> ${obtenerValor("bebes")}
+        </td>
+        <td style="border:1px solid #bbb;">
+            <strong>Neonati (da 0 a 3 anni):</strong> ${
+                obtenerValor("familiarBebes") +
+                obtenerValor("juniorBebes") +
+                obtenerValor("superiorBebes") +
+                obtenerValor("suiteBebes")
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid #bbb;border-right:4px solid #000;">
+            <strong>Neonati + Culla:</strong> ${obtenerValor("cunas")}
+        </td>
+        <td style="border:1px solid #bbb;">
+            <strong>Neonati + Culla:</strong> ${
+                obtenerValor("familiarCunas") +
+                obtenerValor("juniorCunas") +
+                obtenerValor("superiorCunas") +
+                obtenerValor("suiteCunas")
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid #bbb;border-right:4px solid #000;">
+            <strong>TOTAL PAX:</strong> ${
+                obtenerValor("adultos") +
+                obtenerValor("ninos") +
+                obtenerValor("bebes") +
+                obtenerValor("cunas")
+            }
+        </td>
+        <td style="border:1px solid #bbb;">
+            <strong>TOTAL PAX:</strong> ${
+                obtenerValor("familiarAdults") +
+                obtenerValor("familiarNinos") +
+                obtenerValor("familiarBebes") +
+                obtenerValor("familiarCunas") +
+                obtenerValor("juniorAdults") +
+                obtenerValor("juniorNinos") +
+                obtenerValor("juniorBebes") +
+                obtenerValor("juniorCunas") +
+                obtenerValor("superiorAdults") +
+                obtenerValor("superiorNinos") +
+                obtenerValor("superiorBebes") +
+                obtenerValor("superiorCunas") +
+                obtenerValor("suiteAdults") +
+                obtenerValor("suiteNinos") +
+                obtenerValor("suiteBebes") +
+                obtenerValor("suiteCunas")
+            }
+        </td>
+    </tr>
+</table>
 
                  <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NUMERO DI CAMERE</h3>
                  <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;table-layout:fixed;font-size:12px;">
                      <colgroup>
-                         <col style="width:18%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
-                         <col style="width:18%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
-                         <col style="width:8%;">
+                         <col style="width:24%;">
+                         <col style="width:7%;">
+                         <col style="width:7%;">
+                         <col style="width:25%;">
+                         <col style="width:6.1667%;">
+                         <col style="width:6.1667%;">
+                         <col style="width:6.1667%;">
+                         <col style="width:6.1667%;">
+                         <col style="width:6.1667%;">
+                         <col style="width:6.1665%;">
                      </colgroup>
                      <tr>
-                         <th colspan="3" style="border:1px solid #bbb;border-right:4px solid #000;background:#e9e9e9;text-align:center;width:38%;">N. CAMERE STANDARD<br><span style="font-size:11px;font-weight:normal;">Singola, Doppia, Tripla, Quadrupla</span></th>
-                         <th colspan="7" style="border:1px solid #bbb;background:#e9e9e9;text-align:center;width:62%;">N. CAMERE SPECIALI<br><span style="font-size:11px;font-weight:normal;">Familiaree, Junior, Superior, Suite</span></th>
+                         <th colspan="3" style="border:1px solid #bbb;border-right:4px solid #000;background:#e9e9e9;text-align:center;width:38%;">N. CAMERE STANDARD<br><span style="font-size:11px;font-weight:normal;">Camera singola, Camera doppia, Camera tripla, Camera quadrupla</span></th>
+                         <th colspan="7" style="border:1px solid #bbb;background:#e9e9e9;text-align:center;width:62%;">N. CAMERE SPECIALI<br><span style="font-size:11px;font-weight:normal;">Camera familiare, Junior, Camera Superior, Suite</span></th>
                      </tr>
                      <tr>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:left;">TIPO</th>
@@ -4193,90 +4484,91 @@ actualizarSummary();
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:left;">TIPO</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">N. CAMERE</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">AD</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BAM</th>
                          <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">NEO</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">NEO + CULLA</th>
-                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1665%;">TOTALE PAX</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BAM</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1667%;">BAM+C</th>
+                         <th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;width:6.1665%;">PAX</th>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Singola</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Camera singola</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${individuales}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(individuales,10)||0)*1}</td>
-                         <td style="border:1px solid #bbb;"><strong>Familiare</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Camera familiare</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${familiar}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${familiarAdults}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${familiarNinos}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${familiarBebes}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${familiarCunas}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarAdults + familiarNinos + familiarBebes + familiarCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioFamiliarAdults}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioFamiliarNinos}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioFamiliarBebes}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioFamiliarCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioFamiliarNinos + usuarioFamiliarBebes + usuarioFamiliarCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Doppia (Letto matrimoniale)</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Doble (Cama doble)</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${doblesDouble}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(doblesDouble,10)||0)*2}</td>
                          <td style="border:1px solid #bbb;"><strong>Junior</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${junior}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${juniorAdults}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${juniorNinos}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${juniorBebes}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${juniorCunas}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${juniorAdults + juniorNinos + juniorBebes + juniorCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioJuniorAdults}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioJuniorNinos}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioJuniorBebes}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioJuniorCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioJuniorAdults + usuarioJuniorNinos + usuarioJuniorBebes + usuarioJuniorCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Doppia (Due letti singoli)</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Doble (Camas individuales)</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${doblesTwin}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(doblesTwin,10)||0)*2}</td>
                          <td style="border:1px solid #bbb;"><strong>Superior</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${superior}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${superiorAdults}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${superiorNinos}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${superiorBebes}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${superiorCunas}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${superiorAdults + superiorNinos + superiorBebes + superiorCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuperiorAdults}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuperiorNinos}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuperiorBebes}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuperiorCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioSuperiorAdults + usuarioSuperiorNinos + usuarioSuperiorBebes + usuarioSuperiorCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Tripla</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Camera tripla</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${triples}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(triples,10)||0)*3}</td>
                          <td style="border:1px solid #bbb;"><strong>Suite</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${suite}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${suiteAdults}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${suiteNinos}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${suiteBebes}</td>
-                         <td style="border:1px solid #bbb;text-align:center;">${suiteCunas}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${suiteAdults + suiteNinos + suiteBebes + suiteCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuiteAdults}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuiteNinos}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuiteBebes}</td>
+                         <td style="border:1px solid #bbb;text-align:center;">${usuarioSuiteCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioSuiteAdults + usuarioSuiteNinos + usuarioSuiteBebes + usuarioSuiteCunas}</td>
                      </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;"><strong>Quadrupla</strong></td>
+                         <td style="border:1px solid #bbb;"><strong>Camera quadrupla</strong></td>
                          <td style="border:1px solid #bbb;text-align:center;">${cuadruples}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${(parseInt(cuadruples,10)||0)*4}</td>
                          <td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALI</td>
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${(parseInt(familiar,10)||0)+(parseInt(junior,10)||0)+(parseInt(superior,10)||0)+(parseInt(suite,10)||0)}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarAdults + juniorAdults + superiorAdults + suiteAdults}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarNinos + juniorNinos + superiorNinos + suiteNinos}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarBebes + juniorBebes + superiorBebes + suiteBebes}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarCunas + juniorCunas + superiorCunas + suiteCunas}</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarAdults + familiarNinos + familiarBebes + familiarCunas + juniorAdults + juniorNinos + juniorBebes + juniorCunas + superiorAdults + superiorNinos + superiorBebes + superiorCunas + suiteAdults + suiteNinos + suiteBebes + suiteCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioJuniorAdults + usuarioSuperiorAdults + usuarioSuiteAdults}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarNinos + usuarioJuniorNinos + usuarioSuperiorNinos + usuarioSuiteNinos}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarBebes + usuarioJuniorBebes + usuarioSuperiorBebes + usuarioSuiteBebes}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarCunas + usuarioJuniorCunas + usuarioSuperiorCunas + usuarioSuiteCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioFamiliarNinos + usuarioFamiliarBebes + usuarioFamiliarCunas + usuarioJuniorAdults + usuarioJuniorNinos + usuarioJuniorBebes + usuarioJuniorCunas + usuarioSuperiorAdults + usuarioSuperiorNinos + usuarioSuperiorBebes + usuarioSuperiorCunas + usuarioSuiteAdults + usuarioSuiteNinos + usuarioSuiteBebes + usuarioSuiteCunas}</td>
                      </tr>
 <tr>
     <td colspan="2" style="border:1px solid #bbb;text-align:right;"><strong>Neonati</strong></td>
     <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${obtenerValor("bebes")}</td>
     <td colspan="7" style="border:1px solid #bbb;"></td>
 </tr>
+
 <tr>
     <td colspan="2" style="border:1px solid #bbb;text-align:right;"><strong>Neonati + Culla</strong></td>
     <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;">${obtenerValor("cunas")}</td>
     <td colspan="7" style="border:1px solid #bbb;"></td>
 </tr>
                      <tr>
-                         <td style="border:1px solid #bbb;font-weight:700;">N. CAMERE STANDARD</td>
+                         <td style="border:1px solid #bbb;font-weight:700;">TOTALE CAMERE STANDARD</td>
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${(parseInt(individuales,10)||0)+(parseInt(doblesDouble,10)||0)+(parseInt(doblesTwin,10)||0)+(parseInt(triples,10)||0)+(parseInt(cuadruples,10)||0)}</td>
                          <td style="border:1px solid #bbb;border-right:4px solid #000;text-align:center;font-weight:700;">${(parseInt(individuales,10)||0)+(parseInt(doblesDouble,10)||0)*2+(parseInt(doblesTwin,10)||0)*2+(parseInt(triples,10)||0)*3+(parseInt(cuadruples,10)||0)*4+(obtenerValor("bebes") || 0)
  +(obtenerValor("cunas") || 0)}</td>
-                         <td style="border:1px solid #bbb;text-align:left;font-weight:700;">N. CAMERE SPECIALI</td>
+                         <td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALE CAMERE SPECIALI</td>
                          <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${(parseInt(familiar,10)||0)+(parseInt(junior,10)||0)+(parseInt(superior,10)||0)+(parseInt(suite,10)||0)}</td>
                          <td colspan="4" style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALE PAX</td>
-                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${familiarAdults + familiarNinos + familiarBebes + familiarCunas + juniorAdults + juniorNinos + juniorBebes + juniorCunas + superiorAdults + superiorNinos + superiorBebes + superiorCunas + suiteAdults + suiteNinos + suiteBebes + suiteCunas}</td>
+                         <td style="border:1px solid #bbb;text-align:center;font-weight:700;">${usuarioFamiliarAdults + usuarioFamiliarNinos + usuarioFamiliarBebes + usuarioFamiliarCunas + usuarioJuniorAdults + usuarioJuniorNinos + usuarioJuniorBebes + usuarioJuniorCunas + usuarioSuperiorAdults + usuarioSuperiorNinos + usuarioSuperiorBebes + usuarioSuperiorCunas + usuarioSuiteAdults + usuarioSuiteNinos + usuarioSuiteBebes + usuarioSuiteCunas}</td>
                      </tr>
                  </table>
 
@@ -4284,41 +4576,144 @@ actualizarSummary();
                      <tr>
                          <td width="48%" style="vertical-align:top;padding-right:6px;">
                              <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;">
-                                 <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RIEPILOGO PAX</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTAL</th></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">Adulti</td><td style="border:1px solid #bbb;text-align:center;">${totales.adultos}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">Bambini (de 3 a 12 anni)</td><td style="border:1px solid #bbb;text-align:center;">${totales.ninos}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">Neonati (de 0 a 3 anni)</td><td style="border:1px solid #bbb;text-align:center;">${totales.bebes}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">Neonati + Culla</td><td style="border:1px solid #bbb;text-align:center;">${totales.cunas}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALE PAX</td><td style="border:1px solid #bbb;text-align:center;font-weight:700;">${totales.totalPax}</td></tr>
+                                 <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RIEPILOGO PAX</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTALE</th></tr>
+                                 <tr>
+    <td style="border:1px solid #bbb;text-align:left;">Adulti</td>
+    <td style="border:1px solid #bbb;text-align:center;">
+        ${totales.adultos}
+    </td>
+</tr>
+
+<tr>
+    <td style="border:1px solid #bbb;text-align:left;">Bambini (da 3 a 12 anni)</td>
+    <td style="border:1px solid #bbb;text-align:center;">
+        ${totales.ninos}
+    </td>
+</tr>
+
+<tr>
+    <td style="border:1px solid #bbb;text-align:left;">Neonati (da 0 a 3 anni)</td>
+    <td style="border:1px solid #bbb;text-align:center;">
+        ${totales.bebes}
+    </td>
+</tr>
+
+<tr>
+    <td style="border:1px solid #bbb;text-align:left;">Neonati + Culla</td>
+    <td style="border:1px solid #bbb;text-align:center;">
+        ${totales.cunas}
+    </td>
+</tr>
+
+
+${(() => {
+    const diferenciaStandard = obtenerDiferenciaPaxHabitacionesStandard();
+
+    if (diferenciaStandard === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                DIFFERENZA PAX CAMERE STANDARD
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaStandard > 0 ? "+" : ""}${diferenciaStandard}
+            </td>
+        </tr>
+    `;
+})()}
+
+
+${(() => {
+    const diferenciaEspecial = obtenerDiferenciaPaxHabitacionesEspeciales();
+
+    if (diferenciaEspecial === 0) return "";
+
+    return `
+        <tr>
+            <td style="border:1px solid #bbb;text-align:left;">
+                DIFFERENZA PAX CAMERE SPECIALI
+            </td>
+            <td style="border:1px solid #bbb;text-align:center;">
+                ${diferenciaEspecial > 0 ? "+" : ""}${diferenciaEspecial}
+            </td>
+        </tr>
+    `;
+})()}
+
+
+
+
+<tr>
+    <td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALE PAX</td>
+    <td style="border:1px solid #bbb;text-align:center;font-weight:700;">
+        ${obtenerTotalPaxFinal()}
+    </td>
+</tr>
                              </table>
                          </td>
                          <td width="52%" style="vertical-align:top;padding-left:6px;">
                              <table width="100%" cellspacing="0" cellpadding="5" style="border-collapse:collapse;">
-                                 <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RIEPILOGO CAMERE</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTAL</th></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">SGL</td><td style="border:1px solid #bbb;text-align:center;">${individuales}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">DBL (Letto matrimoniale)</td><td style="border:1px solid #bbb;text-align:center;">${doblesDouble}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;">DBL (Due letti singoli)</td><td style="border:1px solid #bbb;text-align:center;">${doblesTwin}</td></tr>
+                                 <tr><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">RESUMEN HABITACIONES</th><th style="border:1px solid #bbb;background:#f5f5f5;text-align:center;">TOTALE</th></tr>
+                                 <tr><td style="border:1px solid #bbb;text-align:left;">IND</td><td style="border:1px solid #bbb;text-align:center;">${individuales}</td></tr>
+                                 <tr><td style="border:1px solid #bbb;text-align:left;">DBL (Cama doble)</td><td style="border:1px solid #bbb;text-align:center;">${doblesDouble}</td></tr>
+                                 <tr><td style="border:1px solid #bbb;text-align:left;">DBL (Camas individuales)</td><td style="border:1px solid #bbb;text-align:center;">${doblesTwin}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">TRI</td><td style="border:1px solid #bbb;text-align:center;">${triples}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">QUAD</td><td style="border:1px solid #bbb;text-align:center;">${cuadruples}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">FAM</td><td style="border:1px solid #bbb;text-align:center;">${familiar}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">JUN</td><td style="border:1px solid #bbb;text-align:center;">${junior}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">SUP</td><td style="border:1px solid #bbb;text-align:center;">${superior}</td></tr>
                                  <tr><td style="border:1px solid #bbb;text-align:left;">SUI</td><td style="border:1px solid #bbb;text-align:center;">${suite}</td></tr>
-                                 <tr><td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTALE CAMERE</td><td style="border:1px solid #bbb;text-align:center;font-weight:700;">${totales.totalHabitaciones}</td></tr>
+                                 <tr><td style="border:1px solid #bbb;text-align:left;font-weight:700;">TOTAL HABITACIONES</td><td style="border:1px solid #bbb;text-align:center;font-weight:700;">${totales.totalHabitaciones}</td></tr>
                              </table>
                          </td>
                      </tr>
                  </table>
 
+
+
+
                  <div style="text-align:center;margin:16px 0;">
                      <table cellspacing="0" cellpadding="8" style="border-collapse:collapse;margin:0 auto;border:2px solid #333;min-width:260px;">
-                         <tr><td style="border-bottom:1px solid #999;font-weight:700;">TOTALE PAX</td><td style="border-bottom:1px solid #999;font-weight:700;">${totales.totalPax}</td></tr>
-                         <tr><td style="font-weight:700;">TOTALE CAMERE</td><td style="font-weight:700;">${totales.totalHabitaciones}</td></tr>
+                         <tr><td style="border-bottom:1px solid #999;font-weight:700;">TOTALE PAX</td><td style="border-bottom:1px solid #999;font-weight:700;">${obtenerTotalPaxFinal()}</td></tr>
+                         <tr><td style="font-weight:700;">TOTAL HABITACIONES</td><td style="font-weight:700;">${totales.totalHabitaciones}</td></tr>
                      </table>
                  </div>
 
-                 <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">NOTE</h3>
-                 <div style="border:1px solid #bbb;padding:8px;min-height:30px;">${escapeHTML(observaciones || "Nessuna")}</div>
+                 
+${(() => {
+    const hayDescuadreEmail =
+        obtenerDiferenciaPaxHabitacionesStandard() !== 0 ||
+        obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("adultos") !== 0 ||
+        obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("ninos") !== 0 ||
+        obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("bebes") !== 0 ||
+        obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("cunas") !== 0;
+
+    if (!hayDescuadreEmail) return "";
+
+    return `
+        <div style="margin:18px 0 10px;padding:12px;border:1px solid #b94a48;border-radius:5px;background:#ffffff;color:#8a1f1f;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;">
+            I DATI INSERITI NELLE SEZIONI «NUMERO DI PERSONE» E «NUMERO DI CAMERE» NON COINCIDONO.<br>
+            PER FAVORE, VERIFICARLI.
+
+            <div style="margin-top:12px;padding:10px;border:1px solid #ccc;border-radius:5px;color:#333;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;">
+                <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
+                    <span style="font-weight:600;color:#333;">DIFFERENZA PAX CAMERE STANDARD</span>
+                    <span style="font-weight:600;color:#333;">${formatearDiferencia(obtenerDiferenciaPaxHabitacionesStandard())}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
+                    <span style="font-weight:600;color:#333;">DIFFERENZA PAX CAMERE SPECIALI</span>
+                    <span style="font-weight:600;color:#333;">${formatearDiferencia(obtenerDiferenciaPaxHabitacionesEspeciales())}</span>
+                </div>
+            </div>
+        </div>
+    `;
+})()}
+
+
+
+                 <h3 style="margin:18px 0 7px;border-bottom:2px solid #333;padding-bottom:4px;">OBSERVACIONES</h3>
+                 <div style="border:1px solid #bbb;padding:8px;min-height:30px;">${escapeHTML(observaciones || "Ninguna")}</div>
 
              </div>
          `;
@@ -4327,11 +4722,59 @@ actualizarSummary();
 
 
 
+const diferenciaPaxStandard =
+    obtenerDiferenciaPaxHabitacionesStandard();
+
+const diferenciaPaxEspeciales =
+    obtenerDiferenciaPaxHabitacionesEspeciales();
+
+const totalPaxFinal =
+    obtenerTotalPaxFinal();
+
+
+
+// HTML exclusivo para el correo del Administrador.
+// Se comprueban también las diferencias por categoría para
+// detectar descuadres especiales aunque el saldo total sea cero.
+
+const hayDescuadreAdmin =
+    diferenciaPaxStandard !== 0 ||
+    obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("adultos") !== 0 ||
+    obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("ninos") !== 0 ||
+    obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("bebes") !== 0 ||
+    obtenerDiferenciaPaxHabitacionesEspecialesPorCategoria("cunas") !== 0;
+
+const avisoTotales = hayDescuadreAdmin ? `
+    <div style="margin:18px 0 10px;padding:12px;border:1px solid #b94a48;border-radius:5px;background:#ffffff;color:#8a1f1f;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;">
+        I DATI INSERITI NELLE SEZIONI «NUMERO DI PERSONE» E «NUMERO DI CAMERE» NON COINCIDONO.<br>
+        PER FAVORE, VERIFICARLI.
+    
+<div style="margin-top:12px;padding:10px;border:1px solid #ccc;border-radius:5px;color:#333;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;">
+    <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
+        <span style="font-weight:600;color:#333;">DIFFERENZA PAX CAMERE STANDARD</span>
+        <span style="font-weight:600;color:#333;">${formatearDiferencia(diferenciaPaxStandard)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;color:#333;font-weight:400;">
+        <span style="font-weight:600;color:#333;">DIFFERENZA PAX CAMERE SPECIALI</span>
+        <span style="font-weight:600;color:#333;">${formatearDiferencia(diferenciaPaxEspeciales)}</span>
+    </div>
+</div>
+
+` : "";
+
+
+
+
          const templateParams = {
+
+             aviso_totales: avisoTotales,
 
              asunto_usuario: asunto_usuario,
 
              mensaje_usuario: mensaje_usuario_sin_ceros,
+
+             diferencia_pax_standard: formatearDiferencia(diferenciaPaxStandard),
+             diferencia_pax_especiales: formatearDiferencia(diferenciaPaxEspeciales),
 
              nombre: nombre,
              empresa: empresa || "No indicado",
@@ -4366,7 +4809,7 @@ actualizarSummary();
                  totales.cunas,
 
              total_pax:
-                 totales.totalPax,
+                 totalPaxFinal,
 
              individuales:
                  individuales,
@@ -4527,7 +4970,7 @@ actualizarSummary();
              standard_bc: 
                  obtenerValor("cunas"),
 
-             standard_pax_total: 
+             standard_pax_total:
                  obtenerValor("adultos") +
                  obtenerValor("ninos") +
                  obtenerValor("bebes") +
@@ -4548,97 +4991,15 @@ actualizarSummary();
              cuadruples_pax:
                  (parseInt(cuadruples, 10) || 0) * 4,
 
-             resumen_pax_ad:
-                 obtenerValor("adultos") +
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("suiteAdults"),
+             resumen_pax_ad: totales.adultos,
+             resumen_pax_ni: totales.ninos,
+             resumen_pax_bb: totales.bebes,
+             resumen_pax_bc: totales.cunas,
 
-             resumen_pax_ni:
-                 obtenerValor("ninos") +
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("suiteNinos"),
+resumen_pax_total:
+    totalPaxFinal,
 
-             resumen_pax_bb:
-                 obtenerValor("bebes") +
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("suiteBebes"),
 
-             resumen_pax_bc:
-                 obtenerValor("cunas") +
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteCunas"),
-
-             resumen_pax_total:
-                 obtenerValor("adultos") +
-                 obtenerValor("ninos") +
-                 obtenerValor("bebes") +
-                 obtenerValor("cunas") +
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("suiteAdults") +
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("suiteNinos") +
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("suiteBebes") +
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteCunas"),
-
-             especial_ad: 
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("suiteAdults"),
-
-             especial_ni: 
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("suiteNinos"),
-
-             especial_bb: 
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("suiteBebes"),
-
-             especial_bc: 
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteCunas"),
-
-             especial_pax_total: 
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("suiteAdults") +
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("suiteNinos") +
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("suiteBebes") +
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteCunas"),
 
              familiarTotal:
                  familiarAdults + familiarNinos + familiarBebes + familiarCunas,
@@ -4665,59 +5026,6 @@ actualizarSummary();
                  (parseInt(superior, 10) || 0) +
                  (parseInt(suite, 10) || 0),
 
-
-
-             standard_habitacion_pax_total:
-                 obtenerValor("adultos") +
-                 obtenerValor("ninos") +
-                 obtenerValor("bebes") +
-                 obtenerValor("cunas"),
-
-             especial_habitacion_ad:
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("suiteAdults"),
-
-             especial_habitacion_ni:
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("suiteNinos"),
-
-             especial_habitacion_bb:
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("suiteBebes"),
-
-             especial_habitacion_bc:
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteCunas"),
-
-             especial_habitacion_pax_total:
-                 obtenerValor("familiarAdults") +
-                 obtenerValor("familiarNinos") +
-                 obtenerValor("familiarBebes") +
-                 obtenerValor("familiarCunas") +
-                 obtenerValor("juniorAdults") +
-                 obtenerValor("juniorNinos") +
-                 obtenerValor("juniorBebes") +
-                 obtenerValor("juniorCunas") +
-                 obtenerValor("superiorAdults") +
-                 obtenerValor("superiorNinos") +
-                 obtenerValor("superiorBebes") +
-                 obtenerValor("superiorCunas") +
-                 obtenerValor("suiteAdults") +
-                 obtenerValor("suiteNinos") +
-                 obtenerValor("suiteBebes") +
-                 obtenerValor("suiteCunas"),
-
-
-
-
              total_habitaciones:
                  totales.totalHabitaciones,
 
@@ -4727,10 +5035,89 @@ actualizarSummary();
              tipo_grupo:
                  tipoGrupo,
 
-             observaciones:
+                          observaciones:
                  observaciones || "Ninguna"
 
          };
+
+
+
+
+         // Totales de personas en habitaciones especiales
+         templateParams.especial_ad =
+             obtenerValor("familiarAdults") +
+             obtenerValor("juniorAdults") +
+             obtenerValor("superiorAdults") +
+             obtenerValor("suiteAdults");
+
+         templateParams.especial_ni =
+             obtenerValor("familiarNinos") +
+             obtenerValor("juniorNinos") +
+             obtenerValor("superiorNinos") +
+             obtenerValor("suiteNinos");
+
+         templateParams.especial_bb =
+             obtenerValor("familiarBebes") +
+             obtenerValor("juniorBebes") +
+             obtenerValor("superiorBebes") +
+             obtenerValor("suiteBebes");
+
+         templateParams.especial_bc =
+             obtenerValor("familiarCunas") +
+             obtenerValor("juniorCunas") +
+             obtenerValor("superiorCunas") +
+             obtenerValor("suiteCunas");
+
+         templateParams.especial_pax_total =
+             templateParams.especial_ad +
+             templateParams.especial_ni +
+             templateParams.especial_bb +
+             templateParams.especial_bc;
+
+
+
+
+         // Totales AD, NI, BB y BB+C de personas asignadas a habitaciones especiales
+         templateParams.especial_habitacion_ad =
+             templateParams.familiarHabitacionAdults +
+             templateParams.juniorHabitacionAdults +
+             templateParams.superiorHabitacionAdults +
+             templateParams.suiteHabitacionAdults;
+
+         templateParams.especial_habitacion_ni =
+             templateParams.familiarHabitacionNinos +
+             templateParams.juniorHabitacionNinos +
+             templateParams.superiorHabitacionNinos +
+             templateParams.suiteHabitacionNinos;
+
+         templateParams.especial_habitacion_bb =
+             templateParams.familiarHabitacionBebes +
+             templateParams.juniorHabitacionBebes +
+             templateParams.superiorHabitacionBebes +
+             templateParams.suiteHabitacionBebes;
+
+         templateParams.especial_habitacion_bc =
+             templateParams.familiarHabitacionCunas +
+             templateParams.juniorHabitacionCunas +
+             templateParams.superiorHabitacionCunas +
+             templateParams.suiteHabitacionCunas;
+
+         templateParams.especial_habitacion_pax_total =
+             templateParams.especial_habitacion_ad +
+             templateParams.especial_habitacion_ni +
+             templateParams.especial_habitacion_bb +
+             templateParams.especial_habitacion_bc;
+
+
+         // Total PAX de habitaciones estándar: capacidad + bebés + bebés con cuna
+         templateParams.standard_habitacion_pax_total =
+             (parseInt(individuales, 10) || 0) +
+             (parseInt(doblesDouble, 10) || 0) * 2 +
+             (parseInt(doblesTwin, 10) || 0) * 2 +
+             (parseInt(triples, 10) || 0) * 3 +
+             (parseInt(cuadruples, 10) || 0) * 4 +
+             obtenerValor("bebes") +
+             obtenerValor("cunas");
 
 
          Object.keys(templateParams).forEach(function(key) {
@@ -4911,24 +5298,23 @@ actualizarSummary();
 
 
 <div id="successPopup" class="success-popup">
-Richiesta inviata correttamente.<br>
-La contatteremo a breve.<br>
-Grazie mille.
+    Richiesta inviata correttamente.<br>
+    La contatteremo a breve.<br>
+    Grazie mille.
 </div>
 
 
- 
+     <button type="button" class="go-top" id="goTop" aria-label="Volver arriba" title="Volver arriba">⬆</button>
+    <script>
+        const goTopButton = document.getElementById("goTop");
+        window.addEventListener("scroll", function () {
+            goTopButton.style.display = window.scrollY > 250 ? "block" : "none";
+        });
+        goTopButton.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
 
-<button type="button" class="go-top" id="goTop" aria-label="Torna all’inizio" title="Torna all’inizio">⬆</button>
-<script>
-    const goTopButton = document.getElementById("goTop");
-    window.addEventListener("scroll", function () {
-        goTopButton.style.display = window.scrollY > 250 ? "flex" : "none";
-    });
-    goTopButton.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-</script>
 </body>
  </html>
 
